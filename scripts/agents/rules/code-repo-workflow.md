@@ -45,3 +45,10 @@ one differs per stack (an architecture rule is dependency-cruiser in
 TypeScript, import-linter in Python, ArchUnitNET in C#). Extend a tool the repo
 already runs before adding one, and load `find-docs` to confirm the current
 choice and its config.
+
+**Code comments.** Do not write a comment that restates the code, or one that
+excuses a hack ("temporary workaround", "TODO: clean up"). Fix the hack, or
+file an issue for it. Keep a comment only for a non-obvious decision, and
+prefer an ADR when the repo has them. When you touch a file, delete stale
+comments you find. For a sweep of a whole repo or folder, use the
+`delete-comments` skill.
