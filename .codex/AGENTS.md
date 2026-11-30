@@ -10,7 +10,7 @@ Cross-cutting repos I refer to from anywhere (paths are `$HOME`-relative):
 
 You discover skills in `~/.agents/skills/` (user scope) and `<repo>/.agents/skills/` (project scope). You never read `.claude/skills/` at any level, so a skill present there and absent from `.agents/skills/` is invisible to you no matter what this file says about it.
 
-Being on disk is not enough either. You pack the available-skills list into a fixed context budget (roughly 19-22k characters), shortening descriptions to fit and then omitting the overflow, so with ~325 skills installed some are silently left out of your prompt. If a skill named here is not in your available-skills list, say so plainly instead of improvising a substitute; do not report it as missing from the machine, because it is probably installed and merely omitted. `rg --files ~/.agents/skills -g SKILL.md` shows what is actually on disk.
+Being on disk is not enough either. You pack the available-skills list into a fixed context budget (roughly 19-22k characters), shortening descriptions to fit and then omitting the overflow, so with a large skill set installed some are silently left out of your prompt. If a skill named here is not in your available-skills list, say so plainly instead of improvising a substitute; do not report it as missing from the machine, because it is probably installed and merely omitted. `rg --files ~/.agents/skills -g SKILL.md` shows what is actually on disk.
 
 ## Calendar Event Titles
 

@@ -355,7 +355,7 @@ is whether the text is addressed to one agent.
 
 ### Default apps for file types
 
-`scripts/macos/file-associations.txt` lists ~205 developer extensions that
+`scripts/macos/file-associations.txt` lists the developer extensions that
 should open in Zed; `file-associations.sh apply` points them all there.
 
 macOS stores what "Get Info → Change All" does in
@@ -542,7 +542,7 @@ run in a git project gets its own worktree and branch, one per day.
 .zshrc, .zshenv           # Shell configuration
 .tmux.conf                # Tmux with Catppuccin theme
 .gitconfig                # Git: SSH commit signing, delta pager, gh credential helper
-Brewfile                  # 15 taps, 123 formulae, 40 casks, 97 VS Code extensions
+Brewfile                  # Homebrew taps, formulae, casks and VS Code extensions
 .claude/                  # Claude Code settings & commands
 .config/
   nvim/                   # LazyVim
