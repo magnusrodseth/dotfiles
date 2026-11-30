@@ -41,7 +41,3 @@ gws gmail +reply --message-id <ID> --body '...' --draft
 ```
 
 `+reply` handles threading, and takes `-a/--attach`, `--cc`, `--bcc`, `--html`, `--from`. Prefer it over hand-building `message.raw`: serializing MIME yourself with Python's default policy emits bare `\n` instead of CRLF, which silently collapses every paragraph break on send while the draft preview still looks fine.
-
-## Reading it in Spark instead
-
-For the thread as Spark sees it (useful when the account is not Gmail, or you want Spark's own view), the `use-spark` skill wraps the `spark` CLI: `spark thread <message-id>`. Spark also owns meeting transcripts, templates and teams, which gws has no equivalent for.
