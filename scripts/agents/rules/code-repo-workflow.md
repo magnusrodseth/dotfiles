@@ -22,7 +22,8 @@ through the backend, the database, and any cloud service or project tool it
 touches. The repo's `AGENTS.md` says how to start the stack, sign in and seed
 data. Name every boundary you substituted, and stop your claims there. A missing
 environment is a reported gap, not a pass. Unit tests and mocks are extra
-evidence, not a replacement.
+evidence, not a replacement. When the repo has no scripted way to start and
+drive the stack, propose `create-verification-skill` instead of improvising one.
 
 **Order work by risk.** Architecture and integration points first, spikes for
 unknowns next, polish last. Fail fast on the risky part.
@@ -49,6 +50,8 @@ writing code.
 sized by risk. Also run it when a diff touches access control, auth,
 transactions or concurrency, input parsing, secrets, money, shell or SQL
 execution, or CI and infra. Skip it for docs-only changes.
+When a diff changes who can read or write data, including AI retrieval and
+background jobs, also run `authorization-regression`.
 
 **Repeat findings.** When a review finding names a mistake this repo has
 already fixed once, make it a check that fails: a test, a lint rule or a
