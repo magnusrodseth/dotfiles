@@ -6,7 +6,7 @@ My macOS setup: shell, terminal, editors and the config for the AI agents I work
 
 ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
 ![GNU Stow](https://img.shields.io/badge/managed%20with-GNU%20stow-4c8eda)
-![Homebrew](https://img.shields.io/badge/Homebrew-124%20formulae%20·%2039%20casks-fbb040?logo=homebrew&logoColor=white)
+![Homebrew](https://img.shields.io/badge/Homebrew-123%20formulae%20·%2040%20casks-fbb040?logo=homebrew&logoColor=white)
 ![Agent skills](https://img.shields.io/badge/agent%20skills-250%2B-d97757)
 
 ## Quick start

@@ -542,7 +542,7 @@ run in a git project gets its own worktree and branch, one per day.
 .zshrc, .zshenv           # Shell configuration
 .tmux.conf                # Tmux with Catppuccin theme
 .gitconfig                # Git: SSH commit signing, delta pager, gh credential helper
-Brewfile                  # 18 taps, 141 formulae, 34 casks, 99 VS Code extensions
+Brewfile                  # 15 taps, 123 formulae, 40 casks, 97 VS Code extensions
 .claude/                  # Claude Code settings & commands
 .config/
   nvim/                   # LazyVim
