@@ -86,6 +86,11 @@ write a PR body on its own.
 **Order work by risk.** Architecture and integration points first, spikes for
 unknowns next, polish last. Fail fast on the risky part.
 
+**Design changes.** When a change moves responsibility between modules, changes
+dependency direction, integrates a provider's model, or changes an invariant,
+its writers or its transaction owner, load the `architecture` skill before
+writing code.
+
 **Parallel agents.** Several agents often work on the same repo at once.
 - One worktree and one branch per task and per agent. Never edit a checkout
   another agent is using.
