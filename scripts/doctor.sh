@@ -114,7 +114,16 @@ if command -v codex >/dev/null 2>&1; then
   else
     warn "ChatGPT Desktop app server did not respond (open the app, then run codex doctor)"
   fi
-  if jq -e '.checks[] | select(.id == "mcp.config" and .status == "ok")' \
+  # ChatGPT Desktop registers a node_repl MCP server whose BROWSER_USE_ACCESS_*
+  # env vars only the app injects when it launches Codex. From a terminal they
+  # are always unset, so that one issue alone is expected, not a warning.
+  if jq -e '.checks[] | select(.id == "mcp.config")
+            | .status == "ok"
+              or ((.details | del(."configured servers", ."disabled servers",
+                                  ."stdio servers", ."streamable_http servers",
+                                  .node_repl) | length) == 0
+                  and ((.details.node_repl // [])
+                       | all(test("BROWSER_USE_ACCESS_[A-Z_]+ is not set$"))))' \
        <<<"$codex_health" >/dev/null 2>&1; then
     pass "MCP configuration resolves"
   else
