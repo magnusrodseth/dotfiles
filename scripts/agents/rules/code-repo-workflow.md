@@ -9,12 +9,20 @@ not mean publishing it.
 | Read-only review, explanation, investigation | No | No | No | No |
 | Plan or local experiment | No | No | Only if asked | No |
 | Docs or comment-only change | If agents run in parallel | No runtime evidence | If asked | No |
-| Code change meant to ship | If agents run in parallel | Yes | When asked or the repo expects one | Yes |
+| Code change meant to ship | If agents run in parallel | End to end | When asked or the repo expects one | Yes |
 
 **Evidence and PRs.** Use the `evidence` skill to capture the failing behaviour
 before a fix and the passing behaviour after it. Use `github-pr` to open or update
 a PR; it calls `evidence` and owns the body template. Use `pr` only when asked to
 write a PR body on its own.
+
+**Verify end to end.** A code change is not done until you have run it through
+the real path. Load `e2e-verification` and drive the change from its entry point
+through the backend, the database, and any cloud service or project tool it
+touches. The repo's `AGENTS.md` says how to start the stack, sign in and seed
+data. Name every boundary you substituted, and stop your claims there. A missing
+environment is a reported gap, not a pass. Unit tests and mocks are extra
+evidence, not a replacement.
 
 **Order work by risk.** Architecture and integration points first, spikes for
 unknowns next, polish last. Fail fast on the risky part.
