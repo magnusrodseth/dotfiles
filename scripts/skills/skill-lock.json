@@ -1483,6 +1483,33 @@
       "skillFolderHash": "7a0c245f027efa44e658db20306d82213af9fd1a",
       "installedAt": "2026-11-18T07:48:06.132Z",
       "updatedAt": "2026-11-18T07:48:06.132Z"
+    },
+    "create-design-md": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/create-design-md/SKILL.md",
+      "skillFolderHash": "de05c748f722fc3aa4447f12a2b24e5375c4fdfb",
+      "installedAt": "2026-11-30T09:28:14.406Z",
+      "updatedAt": "2026-11-30T09:28:14.406Z"
+    },
+    "fixing-motion-performance": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/fixing-motion-performance/SKILL.md",
+      "skillFolderHash": "76e5757bd2eb8ff38ff667eca9b665cbd707a386",
+      "installedAt": "2026-11-30T09:28:14.410Z",
+      "updatedAt": "2026-11-30T09:28:14.410Z"
+    },
+    "improve-ui": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/improve-ui/SKILL.md",
+      "skillFolderHash": "dfe1caace864e8a5db1719c4440633cd7f2f7e83",
+      "installedAt": "2026-11-30T09:28:14.415Z",
+      "updatedAt": "2026-11-30T09:28:14.415Z"
     }
   },
   "lastSelectedAgents": [
