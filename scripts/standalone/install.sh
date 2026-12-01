@@ -11,6 +11,12 @@
 #                 `cask "claude"` is the desktop app, not this CLI.
 #   ntn           Notion CLI (ntn.dev).
 #   basedpyright  Python LSP, as a uv tool.
+#   .NET SDK      Channel 10.0 into ~/.dotnet via dotnet-install.sh. Not from
+#                 Homebrew: the `dotnet` formula (pulled in by powershell) is a
+#                 newer major, and the `dotnet-sdk` cask needs sudo and conflicts
+#                 with `cask "dotnet-runtime"`.
+#   credprovider  Azure Artifacts credential provider (~/.nuget/plugins), for
+#                 private NuGet feeds on Azure DevOps.
 #
 # beautify-screenshot is not here: scripts/npm/npm_packages.txt installs it.
 #
@@ -67,6 +73,25 @@ else
       failed+=("$t")
     fi
   done
+fi
+
+DOTNET_CHANNEL=10.0
+if [ "$force" -eq 0 ] && "$HOME/.dotnet/dotnet" --list-sdks 2>/dev/null | grep -q "^${DOTNET_CHANNEL%.0}\."; then
+  echo "ok      .NET SDK $DOTNET_CHANNEL"
+elif curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel "$DOTNET_CHANNEL" --install-dir "$HOME/.dotnet" >/dev/null; then
+  echo "added   .NET SDK $DOTNET_CHANNEL"
+else
+  echo "FAILED  .NET SDK $DOTNET_CHANNEL" >&2
+  failed+=(".NET SDK")
+fi
+
+if [ "$force" -eq 0 ] && [ -d "$HOME/.nuget/plugins/netcore/CredentialProvider.Microsoft" ]; then
+  echo "ok      artifacts-credprovider"
+elif curl -fsSL https://aka.ms/install-artifacts-credprovider.sh | sh >/dev/null; then
+  echo "added   artifacts-credprovider"
+else
+  echo "FAILED  artifacts-credprovider" >&2
+  failed+=("artifacts-credprovider")
 fi
 
 if [ ${#failed[@]} -gt 0 ]; then

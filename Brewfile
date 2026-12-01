@@ -46,6 +46,7 @@ brew "perl"
 brew "pipx"
 brew "pnpm"
 brew "poetry"
+brew "powershell" # pwsh 7.x; the cask is gone. Pulls the dotnet formula, see .zshenv
 brew "python@3.12"
 # uv must stay brew-managed. It was previously installed by Astral's standalone
 # script into ~/.cargo/bin, where nothing upgraded it: it sat at 0.4.28 (Oct
