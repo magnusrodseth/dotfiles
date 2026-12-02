@@ -26,7 +26,7 @@ LEDGER = Path(
     )
 )
 MATCH_THRESHOLD = 0.35
-CHANNELS = ("email", "imessage", "linkedin", "slack", "teams", "other")
+CHANNELS = ("email", "imessage", "linkedin", "other")
 
 QUOTE_START = re.compile(
     r"^\s*(>|-----\s*original|from:\s|fra:\s|"
@@ -227,6 +227,10 @@ def cmd_mark_reviewed(args: argparse.Namespace) -> None:
     print(f"marked {len(targets)} reviewed")
 
 
+def cmd_show(args: argparse.Namespace) -> None:
+    print(json.dumps(find(load(), args.id), ensure_ascii=False, indent=2))
+
+
 def cmd_list(_: argparse.Namespace) -> None:
     for rec in load():
         print(f"{rec['id']} {rec['created'][:10]} {rec['status']:8} {rec['channel']:9} "
@@ -239,7 +243,7 @@ def main() -> None:
 
     add = sub.add_parser("add", help="log a draft, with the approved text when known")
     add.add_argument("--channel", required=True, choices=CHANNELS)
-    add.add_argument("--to", help="email address or iMessage handle (phone or Apple ID)")
+    add.add_argument("--to", help="email address, iMessage handle, or LinkedIn profile URL")
     add.add_argument("--subject")
     add.add_argument("--lang", required=True, choices=("no", "en"))
     add.add_argument("--register", required=True, choices=("casual", "professional", "blog"))
@@ -266,6 +270,10 @@ def main() -> None:
     reviewed = sub.add_parser("mark-reviewed", help="mark pairs as learned from")
     reviewed.add_argument("ids", nargs="*")
     reviewed.set_defaults(func=cmd_mark_reviewed)
+
+    show = sub.add_parser("show", help="print one record as JSON")
+    show.add_argument("id")
+    show.set_defaults(func=cmd_show)
 
     sub.add_parser("list").set_defaults(func=cmd_list)
 
