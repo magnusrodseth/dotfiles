@@ -127,15 +127,18 @@ These hold regardless of language:
 - **Correct æ/ø/å, always.** Never ASCII-degrade to ae/o/a.
 - **Rich-text formatting stays sparse** (Teams, Slack, HTML email). In 100 of
   his sent HTML emails, three in four carry no bold and one carries italic.
-  Write plain prose by default and add Markdown only for structure:
+  The Teams messages he types himself carry no formatting at all. A short
+  chat message is plain text. Add Markdown only when a message has real
+  structure:
   - a list for three or more parallel items, numbered when order matters;
   - bold for a short label that opens a block or list item ("Utbetaling:"),
     or for the one ask the reader must not miss;
-  - inline code for identifiers, commands and paths; links as `[text](url)`.
+  - inline code for what the reader will type, copy or look up (commands,
+    IDs, paths, resource names); links as `[text](url)`.
 
-  Product names, tools and key phrases inside a sentence stay plain. Use
-  italic only for a title or a term being defined, and leave headings out of
-  chat messages.
+  Product names, team names, tools and key phrases inside a sentence stay
+  plain. Use italic only for a title or a term being defined, and leave
+  headings out of chat messages.
 
 ## Step 3 - self-check before presenting
 
