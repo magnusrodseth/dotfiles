@@ -141,6 +141,24 @@ These hold regardless of language:
 When unsure between two phrasings, prefer the plainer one, then the one closer to
 a verbatim sample. Don't invent catchphrases.
 
+## Step 4 - log the pair
+
+Every message drafted here goes into the voice ledger once its approval cycle
+ends, so his edits become training data for this skill. The step is done when
+`scripts/voice-ledger.py add` has printed an id for the message.
+
+- `--draft-file`: your first full draft, before any of his corrections.
+- `--final-file`: the exact text he approved, when you send it or he says he
+  sends it unchanged. Omit it when he edits and sends the text himself; the
+  record then stays pending until `harvest` finds it in Gmail or iMessage.
+- `--feedback`: each correction he gave, verbatim, one flag per correction.
+- `--to`: the email address or iMessage handle, so `harvest` can find the sent
+  text. LinkedIn, Slack and Teams records need `final` with the text he sent.
+
+Skip the step for blog posts and LinkedIn feed posts. Run `--help` for flags.
+To turn the logged pairs into rule changes, follow
+[references/learning-loop.md](references/learning-loop.md).
+
 ## Working with the neighbouring skills
 
 Three skills form one pipeline for prose in his name: `/writing-whip` governs
