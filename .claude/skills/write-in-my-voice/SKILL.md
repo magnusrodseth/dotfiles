@@ -125,6 +125,17 @@ These hold regardless of language:
 - **Code-switch naturally.** Keep English tech/product terms in English inside
   Norwegian prose ("shippe en fix", "background jobs", "agentisk handel").
 - **Correct æ/ø/å, always.** Never ASCII-degrade to ae/o/a.
+- **Rich-text formatting stays sparse** (Teams, Slack, HTML email). In 100 of
+  his sent HTML emails, three in four carry no bold and one carries italic.
+  Write plain prose by default and add Markdown only for structure:
+  - a list for three or more parallel items, numbered when order matters;
+  - bold for a short label that opens a block or list item ("Utbetaling:"),
+    or for the one ask the reader must not miss;
+  - inline code for identifiers, commands and paths; links as `[text](url)`.
+
+  Product names, tools and key phrases inside a sentence stay plain. Use
+  italic only for a title or a term being defined, and leave headings out of
+  chat messages.
 
 ## Step 3 - self-check before presenting
 
@@ -152,10 +163,12 @@ ends, so his edits become training data for this skill. The step is done when
   sends it unchanged. Omit it when he edits and sends the text himself; the
   record then stays pending until `harvest` finds it in Gmail or iMessage.
 - `--feedback`: each correction he gave, verbatim, one flag per correction.
-- `--to`: the email address or iMessage handle, so `harvest` can find the sent
-  text. LinkedIn, Slack and Teams records need `final` with the text he sent.
+- `--to`: the email address, iMessage handle or LinkedIn profile URL, so the
+  sent text can be found later. `harvest` reads Gmail and iMessage itself;
+  LinkedIn DMs are read with playwriter during the learning loop.
 
-Skip the step for blog posts and LinkedIn feed posts. Run `--help` for flags.
+Skip the step for blog posts, LinkedIn feed posts, Slack and Teams. Run
+`--help` for flags.
 To turn the logged pairs into rule changes, follow
 [references/learning-loop.md](references/learning-loop.md).
 

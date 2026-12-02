@@ -24,6 +24,7 @@ Slack messages are outward-facing first-person text, so they go through `write-i
 - **Smooth, connected sentences.** Favour flowing prose over choppy fragments. Let clauses join with commas, colons, and semicolons (never em dashes) so the message reads naturally start to finish.
 - **English for technical jargon.** Keep technical and product terms in English even inside Norwegian prose: say "deployment", "pull request", "merge", "build", "endpoint", "rollback", "feature flag", "background job" rather than forcing a Norwegian equivalent. Magnus code-switches this way naturally; over-translated technical Norwegian reads stiff and wrong.
 - **Plain Norwegian for everything else.** Only the technical nouns/verbs switch to English. The connective tissue, framing, and tone stay in natural Norwegian with correct æ/ø/å.
+- **Sparse formatting.** Follow the rich-text formatting rule in `write-in-my-voice`. The render table below lists what Slack supports, not what a message should use.
 
 ## Slackifying
 
