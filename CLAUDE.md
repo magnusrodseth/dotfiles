@@ -491,6 +491,20 @@ run in a git project gets its own worktree and branch, one per day.
   everything else waits for the Friday digest. Only keys not reported before
   count, and the triage tier is part of the key, so a known moderate that
   lands in KEV is reported again. A key unseen for 30 days is forgotten.
+- **Post-quantum readiness (`crypto` stage, added 03.12.2026):** after the
+  US ONCD/NSA/CISA statement of 02.12.2026 urging a fast move to NIST PQC.
+  It checks only crypto this machine controls: SSH private keys in `~/.ssh`
+  (weak, or unused, including a default-named key like `id_rsa` that ssh
+  offers to every server without being configured), a missing git
+  `allowedSignersFile`, whether SSH prefers `mlkem768x25519`/`sntrup761x25519`,
+  whether node and python3 link OpenSSL 3.5+ (needed for `X25519MLKEM768`),
+  `Cargo.lock`s with rustls but no `aws-lc-rs` (the `ring` provider has no
+  hybrid ML-KEM), and private keys committed to scanned repos. The key
+  pattern needs key material after the PEM header, so a doc line like
+  `e.g. "-----BEGIN ...` is not a hit. Provider-run crypto (hosted TLS,
+  OAuth/JWT signing) is out of reach and not checked. New items count as
+  findings; known ones, and the in-use Ed25519 key as info, are in the
+  Friday digest.
 - **Does upgrading help?** The `upstream` stage checks each reported
   npm-global and pnpm-global finding. It resolves the top-level package at
   `@latest` with `npm install --package-lock-only --ignore-scripts` in a temp
