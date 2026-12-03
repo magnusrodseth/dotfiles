@@ -291,6 +291,11 @@ if [ "$(git config core.hooksPath)" = "scripts/githooks" ]; then
 else
   fail "git hooks not enabled (run: git config core.hooksPath scripts/githooks)"
 fi
+if [ "$(git config agent.sensitiveReview)" = "true" ]; then
+  pass "agent sensitive-content review enabled (agent.sensitiveReview)"
+else
+  fail "agent sensitive-content review off (run: git config agent.sensitiveReview true)"
+fi
 
 # --- shared agent rules ------------------------------------------------------
 

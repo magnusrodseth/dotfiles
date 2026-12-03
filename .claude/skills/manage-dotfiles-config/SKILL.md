@@ -114,6 +114,9 @@ explains why.
   `~/.config/...` edits the repo copy. `~/.claude` is a real directory. Stow links
   individual entries into it, such as `CLAUDE.md`, `settings.json` and `commands`.
   `~/.claude/skills/` is managed per entry by `scripts/skills/link-dotfiles-skills.sh`.
+- This repo is public. An agent's `git commit` and `git push` here are paused
+  once by `require-sensitive-review.sh` (see the repo's `CLAUDE.md`, Claude
+  Code Integration): follow its checklist before re-running the command.
 - Commit per concern (keybinds vs theme are separate commits). To mirror a change onto
   another branch, cherry-pick the specific commit rather than merging.
 - Use the checks above for skill setup. Other configs use their format or tool checks.

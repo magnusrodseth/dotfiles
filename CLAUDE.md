@@ -48,7 +48,8 @@ Steps, in order:
     the Exa key comes from 1Password, so `op` must be signed in)
 14. Enable repo git hooks (`core.hooksPath scripts/githooks`; pre-commit
     validates skills, rejects skills that duplicate a lock entry, checks script
-    refs, and gitleaks-scans the staged diff)
+    refs, and gitleaks-scans the staged diff; pre-push gitleaks-scans the
+    pushed commits) and set `agent.sensitiveReview` for the agent review gate
 15. macOS App Store apps
 16. tmux plugin manager (tpm) setup
 17. macOS system defaults
@@ -169,6 +170,13 @@ Settings in `.claude/settings.json`:
   `.config/agent-hooks/block-agent-attribution.sh`, blocks `git commit` and
   `gh pr`/`issue`/`api` calls that carry an agent `Co-Authored-By` trailer or
   "Generated with" footer. `.codex/hooks.json` runs the same script.
+- A second `PreToolUse` hook, `.config/agent-hooks/require-sensitive-review.sh`,
+  denies an agent's first `git commit` or `git push` in any repo with
+  `git config agent.sensitiveReview true` (this one: it is public). The deny
+  message tells the agent to review its diff for credentials, personal data and
+  employer- or customer-internal facts, with a fresh-context reviewer above
+  about 30 lines, then re-run with `# sensitive-review: done`. gitleaks only
+  catches credentials; the rest has no pattern, so the hook asks for review.
 - `attribution` is `{"commit": "", "pr": ""}`. It does not stop the model from
   writing trailers itself: on 17.11.2026 a subagent added one anyway. Hence the
   hook above and the global git hooks below.
@@ -178,8 +186,7 @@ Settings in `.claude/settings.json`:
   over four months. Agents ran `rtk proxy` 840 times in five weeks to get
   around it. It also dropped test-file arguments, cut `ps` output (agents
   concluded live processes were dead) and added a newline to `curl | shasum`.
-- `~/.claude/settings.json` is currently a real file, not a stow link. Supacode
-  rewrites it with its own hooks. Apply hook changes to both copies.
+- `~/.claude/settings.json` is a stow link to `.claude/settings.json`.
 
 ### Global git hooks
 
