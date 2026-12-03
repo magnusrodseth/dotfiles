@@ -27,6 +27,10 @@
     {
       "provider": "claudeAgent",
       "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "claudeAgent_pureservice",
+      "model": "claude-opus-5-5"
     }
   ],
   "providerModelPreferences": {
@@ -92,6 +96,22 @@
         "opencode/muse-spark-1.2-contributor-free"
       ],
       "modelOrder": []
+    },
+    "claudeAgent_pureservice": {
+      "hiddenModels": [
+        "claude-fable-5-1",
+        "claude-fable-5",
+        "claude-opus-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-haiku-4-5",
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-opus-4-5",
+        "claude-opus-4-6"
+      ],
+      "modelOrder": []
     }
   },
   "storageCleanup": {
@@ -124,7 +144,7 @@
     ]
   },
   "defaultModelSelection": {
-    "instanceId": "claudeAgent",
+    "instanceId": "claudeAgent_pureservice",
     "model": "claude-opus-5-5",
     "options": [
       {
@@ -159,6 +179,12 @@
           "runOnWorktreeCreate": false
         }
       ]
+    },
+    "4f0e6b79-b723-4c07-a61b-40bd47ac224e": {
+      "defaultModelSelection": {
+        "instanceId": "claudeAgent_pureservice",
+        "model": "claude-sonnet-5-5"
+      }
     }
   },
   "projectSettingsFolded": true,
@@ -167,16 +193,6 @@
   "deviceOnboardingCompleted": true,
   "idleCompaction": "onReturn",
   "promptSuggestionsEnabled": true,
-  "textGenerationModelSelection": {
-    "instanceId": "claudeAgent",
-    "model": "claude-sonnet-5-5",
-    "options": [
-      {
-        "id": "effort",
-        "value": "medium"
-      }
-    ]
-  },
   "threadTitleInstructions": "Write a title for this conversation, based on the user's first message.\n\nRules:\n- Use the language of the user's message. Norwegian in, Norwegian out. Keep the loanwords and product names they use.\n- Start with an imperative verb: Review, Fix, Plan, Map, Continue / Finn, Sjekk, Undersøk, Kartlegg, Fortsett.\n- Name the concrete object: the product, system, repo, PR or document.\n- Use 3 to 6 words. Never exceed 50 characters.\n- Use sentence case. Keep the original casing of proper nouns.\n- Don't use trailing punctuation, quotes, emoji, or filler like \"Help with\" or \"Question about\".\n\nExamples:\n- \"kan du se over capra-utkastet i webflow?\" → Review Capra Webflow draft\n- \"finn info om pureservice og nummeret deres\" → Finn info om Pureservice og nummer\n- \"sjekk elkjøp-salget mot det jeg har i vaultet\" → Sjekk Elkjøp-salg mot vaultet\n- \"the stacked push webviews are broken, repro and fix\" → Reproduce and fix stacked push WebViews\n- \"fortsett å porte builders inn i den eksisterende koden\" → Fortsett Builders-porten i eksisterende kode\n\nOutput only the title.",
   "branchNamePrefix": "magnusrodseth",
   "removeAgentCreditsOnMerge": true,
@@ -202,7 +218,7 @@
     },
     "claudeAgent": {
       "driver": "claudeAgent",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "binaryPath": "claude",
         "homePath": "",
@@ -212,7 +228,7 @@
     },
     "opencode": {
       "driver": "opencode",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "binaryPath": "opencode",
         "serverUrl": "",
@@ -223,12 +239,17 @@
     "acpRegistry_copilot": {
       "driver": "acpRegistry",
       "displayName": "Copilot",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "agentId": "github-copilot-cli",
         "distribution": "auto",
         "registryIconUrl": "https://cdn.agentclientprotocol.com/registry/v1/latest/github-copilot-cli.svg"
       }
+    },
+    "claudeAgent_pureservice": {
+      "driver": "claudeAgent",
+      "displayName": "Claude (Pureservice)",
+      "enabled": true
     }
   }
 }
