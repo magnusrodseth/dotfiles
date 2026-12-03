@@ -12,6 +12,8 @@ Pipeline, each step recorded as a stage with its real status:
   inventory discover repos under ~/dev and build an SBOM of machine packages
   osv-scan  osv-scanner --offline over repo lockfiles and the machine SBOM
   macos     pending macOS updates
+  crypto    post-quantum readiness: SSH keys, git signing, SSH/TLS key
+            exchange, rustls providers, private keys committed to own repos
   news      headless `claude -p` web search, structured output, no local tools
   weekly    (Fridays, or --weekly) moderate/low counts and freshness digest
   upstream  for reported machine findings: does the latest top-level release
@@ -1193,6 +1195,174 @@ def weekly_digest(records: list[dict]) -> dict:
     return digest
 
 
+# --------------------------------------------------------------------------- crypto
+#
+# Post-quantum readiness (NIST FIPS 203-205; US ONCD/NSA/CISA statement of
+# 02.12.2026). Classical public-key crypto that this machine or its own repos
+# control: SSH keys, git signing, SSH and TLS key exchange, private keys
+# committed to git. Provider-run crypto (hosted TLS, OAuth/JWT signing) is out
+# of reach and not checked.
+
+SSH_DEFAULT_IDENTITIES = {"id_rsa", "id_ecdsa", "id_ecdsa_sk", "id_ed25519", "id_ed25519_sk", "id_xmss", "id_dsa"}
+PQ_KEX_PREFIXES = ("mlkem", "sntrup")
+MIN_OPENSSL_FOR_MLKEM = (3, 5)
+# A header followed by key material: end of line (PEM file) or an escaped
+# newline plus base64 (JSON/env). Excludes docs like `e.g. "-----BEGIN ...`.
+PRIVATE_KEY_PATTERN = r"-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY-----(\\n[A-Za-z0-9+/]|\s*$)"
+
+
+def crypto_rec(check: str, subject: str, text: str, fix: str, tier: str = "finding") -> dict:
+    return {"key": f"crypto|{check}|{subject}", "check": check, "subject": subject,
+            "text": text, "fix": fix, "tier": tier}
+
+
+def ssh_identity_files(config_text: str, home: Path) -> set[str]:
+    """IdentityFile paths named in ssh_config text, ~-expanded, no globbing."""
+    out = set()
+    for m in re.finditer(r"^\s*IdentityFile\s+(?:\"([^\"]+)\"|(\S+))", config_text, flags=re.M | re.I):
+        p = m.group(1) or m.group(2)
+        out.add(str(Path(p.replace("~", str(home), 1)).expanduser()))
+    return out
+
+
+def ssh_config_text(home: Path) -> str:
+    """~/.ssh/config plus the files it Includes, so keys named there count as used."""
+    cfg = home / ".ssh/config"
+    if not cfg.is_file():
+        return ""
+    text = cfg.read_text(errors="replace")
+    parts = [text]
+    for m in re.finditer(r"^\s*Include\s+(.+)$", text, flags=re.M | re.I):
+        for pat in m.group(1).split():
+            pat = pat.replace("~", str(home), 1)
+            if not pat.startswith("/"):
+                pat = str(home / ".ssh" / pat)
+            for f in sorted(Path("/").glob(pat.lstrip("/"))):
+                if f.is_file():
+                    parts.append(f.read_text(errors="replace"))
+    return "\n".join(parts)
+
+
+def parse_keygen_line(line: str) -> tuple[int, str] | None:
+    """`ssh-keygen -l` prints '256 SHA256:... comment (ED25519)'."""
+    m = re.match(r"^(\d+)\s+\S+.*\(([A-Z0-9-]+)\)\s*$", line.strip())
+    return (int(m.group(1)), m.group(2)) if m else None
+
+
+def classify_ssh_key(name: str, bits: int, ktype: str, used: bool) -> dict:
+    subject = f"~/.ssh/{name}"
+    desc = f"{ktype}-{bits}" if ktype == "RSA" else ktype
+    retire = f"mv ~/.ssh/{name} ~/.ssh/{name}.pub ~/.ssh/retired/ (og fjern den offentlige nøkkelen fra GitHub og servere)"
+    if ktype == "DSA" or (ktype == "RSA" and bits < 3072):
+        return crypto_rec("ssh-key-weak", subject, f"{subject} er {desc}, svakere enn dagens minimum.", retire)
+    if not used and name in SSH_DEFAULT_IDENTITIES:
+        return crypto_rec("ssh-key-unused", subject,
+                          f"{subject} ({desc}) står ikke i ~/.ssh/config, men ssh tilbyr den automatisk til alle servere.", retire)
+    if not used:
+        return crypto_rec("ssh-key-unused", subject, f"{subject} ({desc}) brukes ikke i ~/.ssh/config eller git.", retire)
+    return crypto_rec("ssh-key-classical", subject,
+                      f"{subject} ({desc}) er i bruk. Signaturen er ikke kvantesikker, og OpenSSH har ingen PQ-signatur ennå.",
+                      "Følg med på ML-DSA-støtte i OpenSSH og GitHub", tier="info")
+
+
+def check_ssh_keys(home: Path) -> list[dict]:
+    ssh = home / ".ssh"
+    if not ssh.is_dir():
+        return []
+    used = ssh_identity_files(ssh_config_text(home), home)
+    sk = run(["git", "config", "--global", "--get", "user.signingkey"], timeout=10).stdout.strip()
+    if sk:
+        used.add(str(Path(sk.replace("~", str(home), 1)).expanduser()).removesuffix(".pub"))
+    out = []
+    for pub in sorted(ssh.glob("*.pub")):
+        priv = pub.with_suffix("")
+        if not priv.is_file():
+            continue
+        parsed = parse_keygen_line(run(["ssh-keygen", "-l", "-f", str(pub)], timeout=10).stdout)
+        if parsed:
+            out.append(classify_ssh_key(priv.name, *parsed, used=str(priv) in used))
+    return out
+
+
+def check_allowed_signers(home: Path) -> list[dict]:
+    fmt = run(["git", "config", "--global", "--get", "gpg.format"], timeout=10).stdout.strip()
+    path = run(["git", "config", "--global", "--get", "gpg.ssh.allowedSignersFile"], timeout=10).stdout.strip()
+    if fmt != "ssh" or not path:
+        return []
+    p = Path(path.replace("~", str(home), 1)).expanduser()
+    if p.is_file():
+        return []
+    return [crypto_rec("git-allowed-signers", path,
+                       f"git peker på {path}, men filen finnes ikke. `git log --show-signature` kan ikke verifisere noe.",
+                       "Lag filen med e-post og den offentlige signeringsnøkkelen")]
+
+
+def kex_is_pq(kex_line: str) -> bool:
+    algos = kex_line.split(None, 1)[1].split(",") if len(kex_line.split(None, 1)) == 2 else []
+    return bool(algos) and algos[0].startswith(PQ_KEX_PREFIXES)
+
+
+def check_ssh_kex() -> list[dict]:
+    r = run(["ssh", "-G", "github.com"], timeout=10)
+    line = next((ln for ln in r.stdout.splitlines() if ln.startswith("kexalgorithms ")), "")
+    if not line or kex_is_pq(line):
+        return []
+    return [crypto_rec("ssh-kex", "ssh", "SSH foretrekker ikke en kvantesikker nøkkelutveksling (mlkem768x25519 eller sntrup761x25519).",
+                       "Oppdater OpenSSH, og fjern eventuelle KexAlgorithms-overstyringer i ~/.ssh/config")]
+
+
+def openssl_version(text: str) -> tuple[int, int] | None:
+    m = re.search(r"(\d+)\.(\d+)", text or "")
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def check_runtimes() -> list[dict]:
+    out = []
+    probes = {"node": ["node", "-p", "process.versions.openssl"],
+              "python3": ["python3", "-c", "import ssl; print(ssl.OPENSSL_VERSION)"]}
+    for name, cmd in probes.items():
+        if not shutil.which(cmd[0]):
+            continue
+        text = run(cmd, timeout=20).stdout.strip()
+        v = openssl_version(text.replace("OpenSSL", ""))
+        if v and v < MIN_OPENSSL_FOR_MLKEM:
+            out.append(crypto_rec("runtime-openssl", name,
+                                  f"{name} bruker OpenSSL {text}, som ikke kan forhandle X25519MLKEM768 (krever 3.5+).",
+                                  f"Oppgrader {name}"))
+    return out
+
+
+def rustls_without_pq(cargo_lock_text: str) -> bool:
+    """rustls with only the `ring` provider cannot offer hybrid ML-KEM; aws-lc-rs can."""
+    try:
+        pkgs = {p.get("name") for p in tomllib.loads(cargo_lock_text).get("package", [])}
+    except tomllib.TOMLDecodeError:
+        return False
+    return "rustls" in pkgs and "aws-lc-rs" not in pkgs
+
+
+def check_repo_crypto(repos: list[dict]) -> list[dict]:
+    out = []
+    for repo in repos:
+        root = Path(repo["path"])
+        for lf in repo["lockfiles"]:
+            if Path(lf).name == "Cargo.lock" and rustls_without_pq(Path(lf).read_text(errors="replace")):
+                rel = os.path.relpath(lf, root)
+                out.append(crypto_rec("rustls-no-pq", f"{repo['slug']}:{rel}",
+                                      f"{repo['slug']} bruker rustls uten aws-lc-rs, så TLS-trafikken kan tas opp nå og dekrypteres senere.",
+                                      "Bytt rustls-provider til aws-lc-rs (eller reqwest 0.13), og verifiser forhandlet gruppe"))
+        r = run(["git", "-C", str(root), "grep", "-l", "-I", "-E", "-e", PRIVATE_KEY_PATTERN], timeout=60)
+        for rel in [ln for ln in r.stdout.splitlines() if ln][:5]:
+            out.append(crypto_rec("tracked-private-key", f"{repo['slug']}:{rel}",
+                                  f"{repo['slug']} har en privat nøkkel i git ({rel}).",
+                                  "Roter nøkkelen, fjern den fra repoet og fra historikken"))
+    return out
+
+
+def crypto_checks(home: Path, repos: list[dict]) -> list[dict]:
+    return check_ssh_keys(home) + check_allowed_signers(home) + check_ssh_kex() + check_runtimes() + check_repo_crypto(repos)
+
+
 # --------------------------------------------------------------------------- report
 
 
@@ -1282,6 +1452,11 @@ def render_markdown(rep: dict) -> str:
         L.append("")
     if rep["macos_updates"]:
         L += ["## Nye macOS-oppdateringer", ""] + [f"- {u} (`softwareupdate -i \"{u}\"`)" for u in rep["macos_updates"]] + [""]
+    if rep.get("crypto"):
+        L += [f"## Kryptografi og post-kvante ({len(rep['crypto'])})", ""]
+        for c in rep["crypto"]:
+            L += [f"- {c['text']}", f"  - Tiltak: {c['fix']}"]
+        L.append("")
     w = rep.get("weekly_digest")
     if w:
         L += ["## Ukesliste", ""]
@@ -1293,6 +1468,10 @@ def render_markdown(rep: dict) -> str:
                            ("Skills med nyere upstream", "skills_stale")):
             if w[key]:
                 L.append(f"\n**{title} ({len(w[key])}):** " + ", ".join(w[key][:40]) + (" …" if len(w[key]) > 40 else ""))
+        known = w.get("crypto_known") or []
+        if known:
+            L.append(f"\n**Kryptografi, kjent ({len(known)}):**")
+            L += [f"- {'' if c['tier'] == 'finding' else '(info) '}{c['text']}" for c in known]
         for n in w["notes"]:
             L.append(f"- merknad: {n}")
         L.append("")
@@ -1474,6 +1653,12 @@ def _main(args, t_start: float) -> int:
         return updates
     macos = ctx.guarded("macos", macos_stage, [])
 
+    def crypto_stage(s):
+        recs = crypto_checks(HOME, repos)
+        s.detail = f"{sum(r['tier'] == 'finding' for r in recs)} findings, {sum(r['tier'] == 'info' for r in recs)} info"
+        return recs
+    crypto = ctx.guarded("crypto", crypto_stage, [])
+
     def news_stage(s):
         if args.no_news:
             s.status = "skipped"
@@ -1521,6 +1706,10 @@ def _main(args, t_start: float) -> int:
     news_exact = [n for n in news_exact_all if n["key"] not in seen]
     news_name_only = [n for n in news_name_only_all if n["key"] not in seen]
     macos_new = [u for u in macos if f"macos|{u}" not in seen]
+    crypto_findings = [c for c in crypto if c["tier"] == "finding"]
+    crypto_new = [c for c in crypto_findings if c["key"] not in seen]
+    if digest is not None:
+        digest["crypto_known"] = [c for c in crypto if c["key"] not in {n["key"] for n in crypto_new}]
 
     # ---- does upgrading the top-level package actually fix what is reported?
     def upstream_stage(s):
@@ -1543,11 +1732,12 @@ def _main(args, t_start: float) -> int:
     problems = [x for x in ctx.stages if x.status == "failed" or (x.status == "degraded" and x.blocking)]
     if alarms:
         status = "alarm"
-    elif findings or news_exact or macos_new:
+    elif findings or news_exact or macos_new or crypto_new:
         status = "findings"
     elif problems:
         status = "error"
-    elif digest and (digest["by_scope"] or digest["brew_outdated"] or digest["pi_git_stale"] or digest["skills_stale"]):
+    elif digest and (digest["by_scope"] or digest["brew_outdated"] or digest["pi_git_stale"] or digest["skills_stale"]
+                     or any(c["tier"] == "finding" for c in digest.get("crypto_known", []))):
         status = "digest"
     else:
         status = "clean"
@@ -1562,6 +1752,7 @@ def _main(args, t_start: float) -> int:
         "news_matches": news_exact,
         "news_name_only": news_name_only,
         "macos_updates": macos_new,
+        "crypto": crypto_new,
         "weekly_digest": digest,
         "stages": [vars(x) for x in ctx.stages],
         "counts": {
@@ -1586,7 +1777,7 @@ def _main(args, t_start: float) -> int:
     if not args.dry_run:
         stamp = today.isoformat()
         current = ({r["key"] for r in records} | {n["key"] for n in news_exact_all + news_name_only_all}
-                   | {f"macos|{u}" for u in macos})
+                   | {f"macos|{u}" for u in macos} | {c["key"] for c in crypto_findings})
         for k in current:
             seen[k] = stamp
         # forget keys that have not been seen for a while, so a regression
@@ -1610,7 +1801,7 @@ def _main(args, t_start: float) -> int:
         notify("Security watch: allowlist mangler", "Repoer eid av andre ble ikke skannet. Se rapporten.")
 
     print(f"status={status} alarms={len(alarms)} findings={len(findings)} news={len(news_exact)} "
-          f"macos={len(macos_new)} problems={','.join(x.name for x in problems) or '-'}")
+          f"macos={len(macos_new)} crypto={len(crypto_new)} problems={','.join(x.name for x in problems) or '-'}")
     print(f"report={run_dir / 'report.md'}")
     print(f"json={run_dir / 'report.json'}")
     return 0

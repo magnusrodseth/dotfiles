@@ -576,5 +576,73 @@ class Machine(unittest.TestCase):
             sw.parse_config("[[allow]]\nuntil = '2026-01-01'\n")
 
 
+class Crypto(unittest.TestCase):
+    def test_keygen_line(self):
+        self.assertEqual(sw.parse_keygen_line("256 SHA256:abc me@x (ED25519)\n"), (256, "ED25519"))
+        self.assertEqual(sw.parse_keygen_line("4096 SHA256:abc user@host.example (RSA)"), (4096, "RSA"))
+        self.assertIsNone(sw.parse_keygen_line("not a key"))
+
+    def test_ssh_key_classification(self):
+        self.assertEqual(sw.classify_ssh_key("old", 2048, "RSA", used=True)["check"], "ssh-key-weak")
+        self.assertEqual(sw.classify_ssh_key("legacy", 1024, "DSA", used=False)["check"], "ssh-key-weak")
+        rsa = sw.classify_ssh_key("id_rsa", 4096, "RSA", used=False)
+        self.assertEqual((rsa["check"], rsa["tier"]), ("ssh-key-unused", "finding"))
+        self.assertIn("automatisk", rsa["text"])
+        self.assertEqual(sw.classify_ssh_key("other_ed25519", 256, "ED25519", used=False)["check"], "ssh-key-unused")
+        used = sw.classify_ssh_key("id_ed25519", 256, "ED25519", used=True)
+        self.assertEqual((used["check"], used["tier"]), ("ssh-key-classical", "info"))
+
+    def test_identity_files_and_includes(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d)
+            (home / ".ssh").mkdir()
+            (home / "extra").mkdir()
+            (home / "extra/cfg").write_text("Host x\n  IdentityFile ~/.ssh/work_key\n")
+            (home / ".ssh/config").write_text('Include ~/extra/cfg\nHost github.com\n  IdentityFile "~/.ssh/id_ed25519"\n')
+            ids = sw.ssh_identity_files(sw.ssh_config_text(home), home)
+            self.assertEqual(ids, {str(home / ".ssh/id_ed25519"), str(home / ".ssh/work_key")})
+
+    def test_kex(self):
+        self.assertTrue(sw.kex_is_pq("kexalgorithms mlkem768x25519-sha256,curve25519-sha256"))
+        self.assertTrue(sw.kex_is_pq("kexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256"))
+        self.assertFalse(sw.kex_is_pq("kexalgorithms curve25519-sha256,mlkem768x25519-sha256"))
+        self.assertFalse(sw.kex_is_pq("kexalgorithms"))
+
+    def test_openssl_version(self):
+        self.assertEqual(sw.openssl_version("3.0.13+quic"), (3, 0))
+        self.assertEqual(sw.openssl_version(" 4.1.0 23 Oct 2026"), (4, 1))
+        self.assertEqual(sw.openssl_version("3.4.1"), (3, 4))
+        self.assertTrue((3, 4) < sw.MIN_OPENSSL_FOR_MLKEM <= (3, 5))
+        self.assertIsNone(sw.openssl_version(""))
+
+    def test_rustls_provider(self):
+        ring_only = '[[package]]\nname = "rustls"\nversion = "0.23.40"\n\n[[package]]\nname = "ring"\nversion = "0.17.14"\n'
+        self.assertTrue(sw.rustls_without_pq(ring_only))
+        self.assertFalse(sw.rustls_without_pq(ring_only + '\n[[package]]\nname = "aws-lc-rs"\nversion = "1.15.0"\n'))
+        self.assertFalse(sw.rustls_without_pq('[[package]]\nname = "serde"\nversion = "1"\n'))
+        self.assertFalse(sw.rustls_without_pq("not = = toml"))
+
+    def test_repo_checks_find_rustls_and_committed_keys(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / "Cargo.lock").write_text('[[package]]\nname = "rustls"\nversion = "0.23.40"\n')
+            begin = "-----BEGIN " + "OPENSSH PRIVATE KEY-----"
+            (root / "deploy_key").write_text(f"{begin}\nAAAA\n")
+            (root / "notes.md").write_text(f'# PEM contents, e.g. "{begin}...\n')
+            (root / "sa.json").write_text('{"private_key": "' + begin + '\\nMIIEvQ\\n"}\n')
+            subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+            recs = sw.check_repo_crypto([{"path": str(root), "slug": "me/repo", "lockfiles": [str(root / "Cargo.lock")]}])
+            self.assertEqual(sorted(r["key"] for r in recs),
+                             ["crypto|rustls-no-pq|me/repo:Cargo.lock", "crypto|tracked-private-key|me/repo:deploy_key",
+                              "crypto|tracked-private-key|me/repo:sa.json"])
+
+    def test_crypto_section_renders(self):
+        rec = sw.crypto_rec("git-allowed-signers", "~/.ssh/allowed_signers", "mangler fil", "lag den")
+        md = sw.render_markdown({**REPORT, "crypto": [rec]})
+        self.assertIn("## Kryptografi og post-kvante (1)", md)
+        self.assertIn("Tiltak: lag den", md)
+
+
 if __name__ == "__main__":
     unittest.main()
