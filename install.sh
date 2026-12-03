@@ -121,7 +121,7 @@ agent_skills()        { bash scripts/skills/packages.sh install; }
 link_dotfiles_skills(){ bash scripts/skills/link-dotfiles-skills.sh; }
 configure_codex()     { bash scripts/codex/apply-profile.sh; }
 claude_mcp_servers()  { bash scripts/claude/mcp-servers.sh; }
-git_hooks()           { git config core.hooksPath scripts/githooks; }
+git_hooks()           { git config core.hooksPath scripts/githooks; git config agent.sensitiveReview true; }
 app_store_apps()      { bash scripts/macos/install-app-store-apps.sh; }
 tmux_plugins() {
   # tpm needs a running server with at least one session. The previous version
