@@ -90,10 +90,6 @@ bash scripts/agents/sync-rules.sh check            # drift check, exit 1 if behi
 bash scripts/security-watch/run.sh            # add --weekly, --no-news, --dry-run
 python3 scripts/security-watch/test_security_watch.py
 
-# pi packages (manual only; the daily launchd job was removed 21.11.2026)
-bash scripts/pi/update-extensions.sh          # pi update --extensions, then re-apply patches
-bash scripts/pi/patch-cc-my-pi.sh --check     # are the cc-my-pi patches still applied?
-
 # Export current packages to lists
 bash scripts/cargo/packages.sh export
 bash scripts/pnpm/packages.sh export
@@ -280,7 +276,7 @@ installs: the installed copy wins in every agent and the committed one becomes
 dead code. `scripts/skills/check-staged-skills.sh` rejects that at commit time.
 
 App-owned skills are declared in `scripts/skills/app-skills.json`. The link script
-connects an app's bundled skill files to the shared root and its pi/OpenCode
+connects an app's bundled skill files to the shared root and its OpenCode
 mirrors. It replaces matching copies and refuses to overwrite local edits. Missing
 apps are optional unless a live skill still depends on one. The file is empty
 since Supacode was dropped on 12.11.2026.
@@ -421,22 +417,6 @@ access token that was once committed to this public repo.
 
 ### AI Agent Configurations
 
-- `.pi/` - Pi coding agent config (`agent/`, `suggester/`). Roughly 475 MB on
-  disk, almost all of it `.pi/agent/npm/node_modules`, which has its own
-  `.gitignore` (`*` plus `!.gitignore`) so it stays invisible to git.
-- `.pi/agent/git/` holds the packages pi installed from git, and pi updates them
-  with `git reset --hard`, so a local edit there does not survive an update. The
-  two cc-my-pi rendering patches this setup relies on (a solid code-fence frame
-  instead of dotted, and inline unified diffs at every width, neither of which
-  has a setting) are therefore declared in `scripts/pi/patch-cc-my-pi.sh` and
-  re-applied by `scripts/pi/update-extensions.sh` after every update. The patcher
-  is idempotent, has a `--check` mode, and fails naming the patch when upstream
-  rewrites that code rather than leaving a half-patched file behind.
-- cc-my-pi also sat frozen at 1.3.2 for weeks while the daily updater reported
-  success: the checkout tracked `origin/master`, which upstream abandoned when it
-  moved to `main`. A git package whose branch stops receiving commits keeps
-  updating cleanly forever. `git rev-parse HEAD` against `git ls-remote origin
-  HEAD` is what catches it.
 - `.config/opencode/` - OpenCode (see above)
 - `.claude/` - Claude Code (settings, commands, skills)
 - `.codex/`, `.agents/`, `.agent/`, `.cursor/`, `.kiro/`, `.windsurf/` - mostly
@@ -469,11 +449,11 @@ run in a git project gets its own worktree and branch, one per day.
   osv-scanner gets explicit `-L` lockfiles from `git ls-files`, never a
   directory or `--recursive`, because `ls-files` does not enter a nested
   repo. Skipped repos are counted by reason, never named, in every state file. On the machine: global npm
-  (`npm ls -g --all`), the global pnpm lockfile, pi's npm lockfile, cargo
+  (`npm ls -g --all`), the global pnpm lockfile, cargo
   installs, uv tools, Claude Code, and the `npx`/`uvx` MCP servers configured
   for Claude Code, Codex and OpenCode (`@latest` is resolved against the
   registry). Pending macOS updates are listed. Fridays add a digest of
-  moderate/low counts, `brew outdated`, pi git packages behind upstream, and
+  moderate/low counts, `brew outdated`, and
   skills whose upstream folder hash changed.
 - **The allowlist lives in 1Password** (`op://Private/security-watch
   allowlist/notesPlain`, personal account), not here, because this repo is
