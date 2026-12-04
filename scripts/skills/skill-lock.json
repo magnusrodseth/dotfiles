@@ -51,9 +51,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "cd4185523189fb04c1d24bea0100b6aa2ce7421e",
+      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
       "installedAt": "2026-02-08T09:34:57.719Z",
-      "updatedAt": "2026-11-12T20:24:06.297Z"
+      "updatedAt": "2026-12-04T08:04:50.882Z",
+      "commit": "d4dff9dfdb2656785d3e3ede9ae89f28c06b8c7d"
     },
     "frontend-slides": {
       "source": "zarazhangrui/frontend-slides",
@@ -69,9 +70,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "skillPath": "skills/xlsx/SKILL.md",
-      "skillFolderHash": "6d3b017b2ec669669409de726a04ab37637d11fe",
+      "skillFolderHash": "aad9fca510bd437479fdd5f55cbd70247f7b5780",
       "installedAt": "2026-02-27T07:22:39.714Z",
-      "updatedAt": "2026-11-12T20:24:03.473Z"
+      "updatedAt": "2026-12-04T08:04:51.096Z",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
     },
     "gws-calendar": {
       "source": "googleworkspace/cli",
@@ -645,9 +647,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
       "skillPath": "skills/seo-audit/SKILL.md",
-      "skillFolderHash": "e3ae4d458922e9d675491e2ba9fd665a10b4a54c",
+      "skillFolderHash": "721d7d7de5c90f03a2bce42c7dc03b3681432a57",
       "installedAt": "2026-04-02T09:45:10.003Z",
-      "updatedAt": "2026-11-12T20:24:11.167Z"
+      "updatedAt": "2026-12-04T08:04:51.386Z",
+      "commit": "68882ca594fc09dccb6385118df4b06ded66a26e"
     },
     "marketing-psychology": {
       "source": "coreyhaines31/marketingskills",
@@ -699,9 +702,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "b644b684781fd5baae57f6be000a180a4d4448d7",
+      "skillFolderHash": "8e84dff43af9700ba6a73989d1e23b56a69eedc2",
       "installedAt": "2026-04-29T06:00:02.884Z",
-      "updatedAt": "2026-11-12T20:24:23.442Z"
+      "updatedAt": "2026-12-04T08:04:51.433Z",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8"
     },
     "tdd": {
       "source": "mattpocock/skills",
@@ -735,9 +739,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/upstash/context7.git",
       "skillPath": "skills/find-docs/SKILL.md",
-      "skillFolderHash": "909aeb8682313970ebfe48b63b149400c8bd65b5",
+      "skillFolderHash": "146b79feebcd237647c93f0241e7ba9bee7813c9",
       "installedAt": "2026-06-13T09:01:02.763Z",
-      "updatedAt": "2026-11-12T20:24:51.238Z"
+      "updatedAt": "2026-12-04T08:04:51.743Z",
+      "commit": "87db9cee348f295c711a792586430bc3861e228d"
     },
     "handoff": {
       "source": "mattpocock/skills",
@@ -780,18 +785,20 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "skillFolderHash": "ea30ee454ba264543dbe40737973b1a5afb9f0e6",
+      "skillFolderHash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
       "installedAt": "2026-07-09T07:16:50.583Z",
-      "updatedAt": "2026-11-12T20:24:35.836Z"
+      "updatedAt": "2026-12-04T08:04:51.472Z",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8"
     },
     "implement": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "skillFolderHash": "4804b466ab26c9b9d8d42917547db133d1f20a9f",
+      "skillFolderHash": "40ddffb52da65368e3377acaa3fbc7b5683dc304",
       "installedAt": "2026-07-09T07:16:51.342Z",
-      "updatedAt": "2026-11-12T20:24:37.706Z"
+      "updatedAt": "2026-12-04T08:04:51.517Z",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8"
     },
     "prototype": {
       "source": "mattpocock/skills",
@@ -825,9 +832,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "skillFolderHash": "2dee20ad722a31c04ededf9f2d83842473573045",
+      "skillFolderHash": "bf9012dd0781987ec693a52e3820f0dffc954824",
       "installedAt": "2026-07-09T07:16:54.665Z",
-      "updatedAt": "2026-11-12T20:24:40.718Z"
+      "updatedAt": "2026-12-04T08:04:51.557Z",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8"
     },
     "wayfinder": {
       "source": "mattpocock/skills",
@@ -924,9 +932,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/expo/skills.git",
       "skillPath": "plugins/expo/skills/expo-native-ui/SKILL.md",
-      "skillFolderHash": "be80547593e0a8998c6b68a0d9ee78482d5d922d",
+      "skillFolderHash": "1d36180dbe2d0cec1a5ba420831205429b4727de",
       "installedAt": "2026-09-04T12:10:38.266Z",
-      "updatedAt": "2026-11-12T20:24:58.429Z"
+      "updatedAt": "2026-12-04T08:04:51.815Z",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58"
     },
     "product-marketing": {
       "source": "coreyhaines31/marketingskills",
@@ -969,9 +978,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "skillPath": "skills/pptx/SKILL.md",
-      "skillFolderHash": "a24a49b228a479cc45a875ff000648e6bcdd5bb0",
+      "skillFolderHash": "1c0176bffc8752e4c4a22eaa8e142a55cc178990",
       "installedAt": "2026-11-02T20:19:59.463Z",
-      "updatedAt": "2026-11-12T20:24:05.290Z"
+      "updatedAt": "2026-12-04T08:04:51.302Z",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
     },
     "declarative-agents": {
       "source": "github/awesome-copilot",
@@ -1284,10 +1294,11 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/implement-spec/SKILL.md",
-      "skillFolderHash": "407c196f5c88af53c71efc8f31ee37c02dbb12e7",
+      "skillFolderHash": "f2b6273852acc132a2535736a3e7cc6eaa67697c",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-02T20:20:47.787Z",
-      "updatedAt": "2026-11-02T20:20:47.787Z"
+      "updatedAt": "2026-12-04T08:04:51.597Z",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8"
     },
     "pr": {
       "source": "mattpocock/skills",
@@ -1443,73 +1454,81 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "skillFolderHash": "2bafd62db079eae1a4b6c34d0af4f9c3490266a2",
+      "skillFolderHash": "c26284739d4cb94083277681a82e6a8dd8436ed6",
       "installedAt": "2026-11-14T10:48:48.671Z",
-      "updatedAt": "2026-11-14T10:48:48.671Z"
+      "updatedAt": "2026-12-04T08:04:52.480Z",
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
     },
     "code-review": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "skillFolderHash": "a8ef561571acbb611de8ff19ba6da75b197c63a8",
+      "skillFolderHash": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
       "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-17T14:24:49.372Z",
-      "updatedAt": "2026-11-17T14:24:49.372Z"
+      "installedAt": "2026-11-28T12:19:03.818Z",
+      "updatedAt": "2026-12-04T08:04:51.669Z"
     },
     "vgpu": {
       "source": "vercel-labs/vgpu",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/vgpu.git",
+      "commit": "773351f8c96d1cbec28155c0e36ae3efd1cba135",
       "skillPath": "skills/vgpu/SKILL.md",
       "skillFolderHash": "0e8fae69e7faa092354efb7d87d88e2d811b206a",
-      "installedAt": "2026-11-18T07:48:06.128Z",
-      "updatedAt": "2026-11-18T07:48:06.128Z"
+      "installedAt": "2026-11-28T12:19:06.753Z",
+      "updatedAt": "2026-11-28T12:19:06.753Z"
     },
     "vgpu-agent-flow": {
       "source": "vercel-labs/vgpu",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/vgpu.git",
+      "commit": "7bbd7bcd3ca3f51c9843a2df5d9a47a8b4791d98",
       "skillPath": ".claude/skills/vgpu-agent-flow/SKILL.md",
-      "skillFolderHash": "9668691c9e748cb5ca88757799d8329ef84fffa9",
-      "installedAt": "2026-11-18T07:48:06.131Z",
-      "updatedAt": "2026-11-18T07:48:06.131Z"
+      "skillFolderHash": "25fb0b6e3338e01c8eade065a8ab8f5da92476cd",
+      "installedAt": "2026-11-28T12:19:06.755Z",
+      "updatedAt": "2026-12-04T08:04:52.506Z"
     },
     "visual-explainer": {
       "source": "vercel-labs/vgpu",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/vgpu.git",
+      "commit": "773351f8c96d1cbec28155c0e36ae3efd1cba135",
       "skillPath": ".claude/skills/visual-explainer/SKILL.md",
       "skillFolderHash": "7a0c245f027efa44e658db20306d82213af9fd1a",
-      "installedAt": "2026-11-18T07:48:06.132Z",
-      "updatedAt": "2026-11-18T07:48:06.132Z"
+      "installedAt": "2026-11-28T12:19:06.756Z",
+      "updatedAt": "2026-11-28T12:19:06.756Z"
     },
     "create-design-md": {
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
+      "commit": "d6b14c379c5b5450d2a2584e27ee722a799d30fb",
       "skillPath": "skills/create-design-md/SKILL.md",
       "skillFolderHash": "de05c748f722fc3aa4447f12a2b24e5375c4fdfb",
-      "installedAt": "2026-11-30T09:28:14.406Z",
-      "updatedAt": "2026-11-30T09:28:14.406Z"
+      "installedAt": "2026-11-30T20:21:41.096Z",
+      "updatedAt": "2026-11-30T20:21:41.096Z"
     },
     "fixing-motion-performance": {
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
+      "commit": "d6b14c379c5b5450d2a2584e27ee722a799d30fb",
       "skillPath": "skills/fixing-motion-performance/SKILL.md",
       "skillFolderHash": "76e5757bd2eb8ff38ff667eca9b665cbd707a386",
-      "installedAt": "2026-11-30T09:28:14.410Z",
-      "updatedAt": "2026-11-30T09:28:14.410Z"
+      "installedAt": "2026-11-30T20:21:41.099Z",
+      "updatedAt": "2026-11-30T20:21:41.099Z"
     },
     "improve-ui": {
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
+      "commit": "d6b14c379c5b5450d2a2584e27ee722a799d30fb",
       "skillPath": "skills/improve-ui/SKILL.md",
       "skillFolderHash": "dfe1caace864e8a5db1719c4440633cd7f2f7e83",
-      "installedAt": "2026-11-30T09:28:14.415Z",
-      "updatedAt": "2026-11-30T09:28:14.415Z"
+      "installedAt": "2026-11-30T20:21:41.100Z",
+      "updatedAt": "2026-11-30T20:21:41.100Z"
     }
   },
   "lastSelectedAgents": [
