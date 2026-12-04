@@ -30,8 +30,7 @@ Steps, in order:
    (`scripts/agents/sync-rules.sh sync`); runs before stow so the spliced
    content is what gets symlinked
 4. Stow symlinks (`stow --restow .`)
-5. Homebrew packages from `Brewfile` (fonts via `font-fira-code-nerd-font`, and
-   VS Code extensions via the `vscode` entries)
+5. Homebrew packages from `Brewfile` (fonts via `font-fira-code-nerd-font`)
 6. Cargo packages from `scripts/cargo/cargo_packages.txt`
 7. pnpm packages from `scripts/pnpm/pnpm_packages.txt`
 8. npm global packages from `scripts/npm/npm_packages.txt` (this is where `gws`,
@@ -63,7 +62,7 @@ keep it in sync with `.zshenv` by hand.
 
 After installing, run `bash scripts/doctor.sh` to verify the machine matches
 the dotfiles' desired state. `doctor.sh` only reads state; it prints a ✓/✗
-checklist (symlinks, Brewfile, cargo/pnpm/npm/VS Code packages, skills, fonts, key
+checklist (symlinks, Brewfile, cargo/pnpm/npm packages, skills, fonts, key
 CLI tools, file-type defaults) and exits non-zero if anything is missing. This is
 the convergence target: run install → run doctor → fix what's red → repeat until
 green.
@@ -76,7 +75,7 @@ bash scripts/doctor.sh
 
 # Package management
 # Scripts are committed mode 644, so invoke them with `bash`, not `./`.
-brew bundle                                   # Homebrew packages, fonts, VS Code extensions
+brew bundle                                   # Homebrew packages and fonts
 bash scripts/cargo/packages.sh install        # Install Cargo packages
 bash scripts/pnpm/packages.sh install         # Install pnpm packages
 bash scripts/npm/packages.sh install          # Install npm global packages
@@ -144,7 +143,6 @@ Local secrets go in `zsh/ignored/` (auto-sourced, gitignored).
 ### Editor Configurations
 
 - **Neovim**: LazyVim config in `.config/nvim/`
-- **VS Code**: Settings symlinked from `Library/Application Support/Code/User/`
 - **T3 Code**: `settings.json`, `client-settings.json` and `keybindings.json` are
   stowed into `~/.t3/userdata/`. Everything else there is runtime state, tokens
   and keys, so `.gitignore` default-denies `.t3/`. `install.sh` creates
@@ -158,7 +156,7 @@ Local secrets go in `zsh/ignored/` (auto-sourced, gitignored).
   `.zprofile` runs after macOS's `path_helper` and `brew shellenv`, which both
   push system and Homebrew dirs ahead of `.zshenv`'s order. It re-prepends
   `~/.local/bin` and `~/.dotnet` so local CLIs and the pinned .NET SDK win in login
-  shells. Installers (OrbStack, JetBrains Toolbox) append to it through the
+  shells. Installers (OrbStack) append to it through the
   symlink; review those lines in `git diff`.
 
 ### Claude Code Integration
@@ -548,7 +546,7 @@ run in a git project gets its own worktree and branch, one per day.
 .zshrc, .zshenv           # Shell configuration
 .tmux.conf                # Tmux with Catppuccin theme
 .gitconfig                # Git: SSH commit signing, delta pager, gh credential helper
-Brewfile                  # Homebrew taps, formulae, casks and VS Code extensions
+Brewfile                  # Homebrew taps, formulae and casks
 .claude/                  # Claude Code settings & commands
 .config/
   nvim/                   # LazyVim
@@ -573,10 +571,9 @@ zsh/
 - Zoxide can be disabled with `DISABLE_ZOXIDE=1`
 - oh-my-posh is disabled in Apple Terminal
 - bat cache must be rebuilt after theme changes: `bat cache --build`
-- VS Code extensions are declared in the Brewfile's `vscode` block and installed
-  by `brew bundle`. The old second manifest under `scripts/vscode/` was deleted
-  on 28.07.2026: it had drifted two years out of date while the Brewfile block
-  stayed exact, and `doctor.sh` was checking the stale one
+- VS Code was removed on 04.12.2026 (Zed is the editor). Its cask, the
+  Brewfile `vscode` extension block, the stowed `Code/User` settings and the
+  doctor check went with it
 - `.zshrc` short-circuits for Claude Code shells (`CLAUDECODE=1`) to skip interactive plugin loading
 - Four JDKs are installed, not one: `openjdk@11` (required by `pdftk-java`), `openjdk@17` (a leftover nothing depends on), `openjdk@21` (pulled in by `kotlin-language-server`), and a plain `openjdk` 26 as a dependency. All three versioned ones are declared in `Brewfile` so the state shows up in a diff. This line previously claimed @21 was pinned as the only JDK, which had not been true for some time
 - The container runtime is OrbStack. Docker Desktop was uninstalled on
