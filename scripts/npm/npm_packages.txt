@@ -1,9 +1,4 @@
-@earendil-works/pi-coding-agent
 @googleworkspace/cli
-@guwidoe/pi-prompt-suggester
-@heyhuynhgiabuu/pi-diff
-@heyhuynhgiabuu/pi-pretty
-@ifi/oh-pi-themes
 @playwright/cli
 @qodo/command
 @openai/codex
@@ -16,9 +11,6 @@ ctx7
 eas-cli
 modern-web-guidance
 neonctl
-pi-mcp-adapter
-pi-resource-center
-pi-web-access
 playwriter
 portless
 skills

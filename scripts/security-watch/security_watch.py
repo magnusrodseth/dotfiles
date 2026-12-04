@@ -612,13 +612,11 @@ def build_machine_inventory(ctx: Ctx, roots: dict[str, bool]) -> tuple[Path, lis
     sbom = ctx.run_dir / "machine.cdx.json"
     sbom.write_text(json.dumps({"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
                                 "components": components}))
-    lockfiles = [p for p in (HOME / ".pi/agent/npm/package-lock.json",
-                             HOME / "Library/pnpm/global/5/pnpm-lock.yaml") if p.exists()]
+    lockfiles = [p for p in (HOME / "Library/pnpm/global/5/pnpm-lock.yaml",) if p.exists()]
     return sbom, lockfiles, origins, notes
 
 
 MACHINE_LOCKFILE_KIND = {
-    str(HOME / ".pi/agent/npm/package-lock.json"): ("pi", "pi-pakker"),
     str(HOME / "Library/pnpm/global/5/pnpm-lock.yaml"): ("pnpm-global", "pnpm -g"),
 }
 
@@ -734,7 +732,6 @@ def machine_fix(kind: str, top: str, name: str, fixed: str | None) -> str:
         "uv-tool": f"uv tool upgrade {top}",
         "claude-code": "claude update",
         "mcp": f"fest MCP-serveren «{top}» til en versjon uten {name}@{'<' + fixed if fixed else 'berørt versjon'} i MCP-konfigen",
-        "pi": "bash ~/dotfiles/scripts/pi/update-extensions.sh",
         "pnpm-global": "pnpm update -g --latest",
     }.get(kind, f"# oppgrader {top}")
 
@@ -1150,7 +1147,7 @@ def pending_macos_updates() -> list[str]:
 
 
 def weekly_digest(records: list[dict]) -> dict:
-    digest: dict = {"by_scope": {}, "brew_outdated": [], "pi_git_stale": [], "skills_stale": [], "notes": []}
+    digest: dict = {"by_scope": {}, "brew_outdated": [], "skills_stale": [], "notes": []}
     for rec in records:
         if triage(rec) != "weekly":
             continue
@@ -1163,15 +1160,6 @@ def weekly_digest(records: list[dict]) -> dict:
                                   [f"{c['name']} (cask) {c['installed_versions']} → {c['current_version']}" for c in b.get("casks", [])]
     except (json.JSONDecodeError, KeyError, IndexError, subprocess.TimeoutExpired, FileNotFoundError) as e:
         digest["notes"].append(f"brew outdated failed: {type(e).__name__}")
-    for repo in sorted((HOME / ".pi/agent/git/github.com").glob("*/*")):
-        try:
-            head = run(["git", "-C", str(repo), "rev-parse", "HEAD"], timeout=10).stdout.strip()
-            remote = run(["git", "-C", str(repo), "ls-remote", "origin", "HEAD"], timeout=30).stdout.split()
-        except subprocess.TimeoutExpired:
-            digest["notes"].append(f"git ls-remote timed out for {repo.name}")
-            continue
-        if head and remote and remote[0] != head:
-            digest["pi_git_stale"].append(f"{repo.parent.name}/{repo.name}")
     lock = Path(__file__).resolve().parents[1] / "skills/skill-lock.json"
     if lock.exists():
         skills = json.loads(lock.read_text()).get("skills", {})
@@ -1464,8 +1452,7 @@ def render_markdown(rep: dict) -> str:
             L.append("Kjente sårbarheter uten krav om handling (moderate/low, eller ingen fiks):")
             for scope, c in sorted(w["by_scope"].items()):
                 L.append(f"- {scope}: " + ", ".join(f"{k.lower()} {v}" for k, v in c.items() if v))
-        for title, key in (("Utdatert i Homebrew", "brew_outdated"), ("pi-pakker fra git bak upstream", "pi_git_stale"),
-                           ("Skills med nyere upstream", "skills_stale")):
+        for title, key in (("Utdatert i Homebrew", "brew_outdated"), ("Skills med nyere upstream", "skills_stale")):
             if w[key]:
                 L.append(f"\n**{title} ({len(w[key])}):** " + ", ".join(w[key][:40]) + (" …" if len(w[key]) > 40 else ""))
         known = w.get("crypto_known") or []
@@ -1736,7 +1723,7 @@ def _main(args, t_start: float) -> int:
         status = "findings"
     elif problems:
         status = "error"
-    elif digest and (digest["by_scope"] or digest["brew_outdated"] or digest["pi_git_stale"] or digest["skills_stale"]
+    elif digest and (digest["by_scope"] or digest["brew_outdated"] or digest["skills_stale"]
                      or any(c["tier"] == "finding" for c in digest.get("crypto_known", []))):
         status = "digest"
     else:

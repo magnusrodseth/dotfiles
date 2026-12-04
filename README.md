@@ -65,7 +65,7 @@ flowchart LR
 | [Neovim](https://neovim.io) + [LazyVim](https://www.lazyvim.org) | Terminal editor |
 | [VS Code](https://code.visualstudio.com) | Secondary editor |
 | [lazygit](https://github.com/jesseduffield/lazygit) + [delta](https://github.com/dandavison/delta) | Git TUI and diff pager |
-| [Claude Code](https://www.anthropic.com/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://opencode.ai), [pi](https://github.com/earendil-works/pi) | Coding agents |
+| [Claude Code](https://www.anthropic.com/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://opencode.ai) | Coding agents |
 | [T3 Code](https://t3.codes) | Agent workspace |
 | [OrbStack](https://orbstack.dev) | Containers and Linux VMs |
 | [Raycast](https://www.raycast.com) | Launcher and window management |
