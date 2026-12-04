@@ -41,10 +41,10 @@ export SKT_OP_ACCOUNT=my.1password.eu
 # Local bin env (uv installer, etc.)
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
-# .NET SDK from dotnet-install.sh (scripts/standalone/install.sh), ahead of
-# Homebrew: `brew install powershell` pulls the `dotnet` formula, whose newer
-# major version owns /opt/homebrew/bin/dotnet and fails repos that pin an older
-# SDK in global.json (Pureservice pins 10.0).
+# .NET SDK from dotnet-install.sh (scripts/standalone/install.sh). Homebrew's
+# `dotnet` formula (pulled by powershell) is a newer major and fails repos that
+# pin 10.0 in global.json, so it is kept unlinked. Login shells get ~/.dotnet
+# first from .zprofile, since brew shellenv and path_helper reorder PATH there.
 export DOTNET_ROOT="$HOME/.dotnet"
 
 # PATH (single consolidated assignment; later entries win on collision via case check)

@@ -155,6 +155,11 @@ Local secrets go in `zsh/ignored/` (auto-sourced, gitignored).
   tasks`, never through git; the `t3-add-project` skill exports and restores both.
 - **Default editor**: Zed (`$EDITOR="zed -w"` in `.zshenv`)
 - Note: `.zshenv` holds env vars + PATH; `.zshrc` holds interactive shell config only.
+  `.zprofile` runs after macOS's `path_helper` and `brew shellenv`, which both
+  push system and Homebrew dirs ahead of `.zshenv`'s order. It re-prepends
+  `~/.local/bin` and `~/.dotnet` so local CLIs and the pinned .NET SDK win in login
+  shells. Installers (OrbStack, JetBrains Toolbox) append to it through the
+  symlink; review those lines in `git diff`.
 
 ### Claude Code Integration
 
@@ -578,7 +583,7 @@ zsh/
   28.11.2026, and the shared `containers` rule tells every agent not to bring it
   back. Its uninstaller also deleted OrbStack's links in `/usr/local/bin` and
   `~/.docker/cli-plugins`; `docker` now comes from `~/.orbstack/bin` (put on
-  PATH by OrbStack's own hook in the untracked `~/.zprofile`), and `doctor.sh`
+  PATH by OrbStack's own hook in `.zprofile`), and `doctor.sh`
   checks that compose and buildx still resolve
 - Slow completion-generators (uv, ngrok) are deferred until after first prompt via a precmd hook
 - `uv` must stay brew-managed. A cargo-installed `uv` was purged on 28.07.2026;
