@@ -378,6 +378,13 @@ done
 dead_plugins="$(find "$HOME/.docker/cli-plugins" -type l ! -exec test -e {} \; -print 2>/dev/null)"
 [ -z "$dead_plugins" ] && pass "no dead docker CLI plugin links" || warn "dead plugin links: $(echo $dead_plugins)"
 
+dotnet_login="$(zsh -lc 'command -v dotnet' 2>/dev/null)"
+if [ "$dotnet_login" = "$HOME/.dotnet/dotnet" ]; then
+  pass "dotnet resolves to ~/.dotnet in login shells"
+else
+  fail "dotnet resolves to ${dotnet_login:-nothing}, not ~/.dotnet (fix: brew unlink dotnet; keep ~/.dotnet first in ~/.zprofile)"
+fi
+
 # --- shell init --------------------------------------------------------------
 
 section "Shell init (.zshrc Claude Code guard)"
