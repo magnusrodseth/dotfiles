@@ -5,8 +5,10 @@
 # instructions. This removes the line, plus a "Generated with" footer, rather
 # than rejecting the commit, so an agent cannot get stuck retrying.
 # Human co-authors are left alone: only known agent names and domains match.
+# It also strips the "# sensitive-review: done" marker meant for the agent
+# review hook, which an agent once put inside the -m message (5dda498).
 msg_file="$1"
-pattern='^[[:space:]]*(Co-Authored-By:.*(Claude|Anthropic|anthropic\.com|Codex|OpenAI|openai\.com|ChatGPT|Copilot|OpenCode|opencode\.ai|Cursor|Gemini|Aider)|.*Generated with \[?(Claude Code|Codex|OpenCode)).*$'
+pattern='^[[:space:]]*(#?[[:space:]]*sensitive-review: done[[:space:]]*$|Co-Authored-By:.*(Claude|Anthropic|anthropic\.com|Codex|OpenAI|openai\.com|ChatGPT|Copilot|OpenCode|opencode\.ai|Cursor|Gemini|Aider)|.*Generated with \[?(Claude Code|Codex|OpenCode)).*$'
 if grep -qiE "$pattern" "$msg_file"; then
   tmp="$(mktemp)"
   grep -viE "$pattern" "$msg_file" > "$tmp"
