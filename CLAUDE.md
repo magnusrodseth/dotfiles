@@ -174,7 +174,9 @@ Settings in `.claude/settings.json`:
   `git config agent.sensitiveReview true` (this one: it is public). The deny
   message tells the agent to review its diff for credentials, personal data and
   employer- or customer-internal facts, with a fresh-context reviewer above
-  about 30 lines, then re-run with `# sensitive-review: done`. gitleaks only
+  about 30 lines, then re-run with `# sensitive-review: done` as a shell
+  comment after the command, never inside the message (the global `commit-msg`
+  hook strips it from messages as a backstop). gitleaks only
   catches credentials; the rest has no pattern, so the hook asks for review.
 - `attribution` is `{"commit": "", "pr": ""}`. It does not stop the model from
   writing trailers itself: on 17.11.2026 a subagent added one anyway. Hence the

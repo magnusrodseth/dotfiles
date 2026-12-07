@@ -44,6 +44,6 @@ Paused: review your diff for sensitive content before it leaves the machine. ${r
    - employer- or customer-internal facts: customer names, internal URLs, hostnames, IPs, tenant, subscription or resource IDs, private repo contents, unreleased plans
    - text copied from email, chat, tickets or meetings
 4. Fix or remove every finding you agree with. Tell the user about any you leave in, and why.
-5. Run the same command again with \` # sensitive-review: done\` at the end.
+5. Run the same command again with \` # sensitive-review: done\` appended as a shell comment after the last argument, outside every quote. Never put it inside a commit message, heredoc or -m string: there it becomes part of the message.
 EOF
 exit 2
