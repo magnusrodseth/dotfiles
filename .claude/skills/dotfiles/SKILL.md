@@ -1,10 +1,10 @@
 ---
-name: manage-dotfiles-config
+name: dotfiles
 description: Edit config in ~/dotfiles without guessing. Covers editor and terminal settings (Zed, Neovim, Ghostty, tmux, lazygit), agent instruction files (CLAUDE.md, AGENTS.md), shared agent rules and agent skills. Looks up real current names, then validates. Use when changing settings or keybindings, remapping a shortcut, toggling a panel/dock, editing the global CLAUDE.md or AGENTS.md, adding or changing an agent rule or skill, or whenever the user references a config file like keymap.json, settings.json, init.lua, config.toml, or asks "what's the action/option for X in <tool>".
 user-invokable: true
 ---
 
-# manage-dotfiles-config
+# dotfiles
 
 Edit machine config in `~/dotfiles` without guessing. Three rules: **look up the real
 option/action name, make the edit, validate before declaring done.** Never invent a
