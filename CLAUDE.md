@@ -178,6 +178,17 @@ Settings in `.claude/settings.json`:
   comment after the command, never inside the message (the global `commit-msg`
   hook strips it from messages as a backstop). gitleaks only
   catches credentials; the rest has no pattern, so the hook asks for review.
+- A third `PreToolUse` hook, `.config/agent-hooks/check-mermaid-blocks.sh`,
+  denies `gh pr|issue create|edit|comment` when a ```` ```mermaid ```` block in
+  the body (`--body`, `-b`, a heredoc, or a `--body-file`/`-F` file) fails
+  `mermaid.parse`, and prints the block index, the error and the line. A `;`
+  in a sequence-diagram Note broke a PR diagram on GitHub on 09.12.2026.
+  Without a mermaid fence it exits before node starts. The deps are pinned in
+  `.config/agent-hooks/mermaid/package-lock.json`; the first run `npm ci`s them
+  into `~/.cache/agent-hooks/mermaid-<hash of lockfile and checker>`, so a
+  changed lockfile gets a fresh install. With no node or no network on that
+  first run it allows the call with a warning. `gh api` bodies are not checked.
+  Tests: `bash scripts/agent-hooks/test-check-mermaid-blocks.sh`.
 - `attribution` is `{"commit": "", "pr": ""}`. It does not stop the model from
   writing trailers itself: on 17.11.2026 a subagent added one anyway. Hence the
   hook above and the global git hooks below.
@@ -243,8 +254,8 @@ Cloudflare and PostHog use Codex OAuth stored as machine state. Atlassian stays
 disabled: its account worked only on the Gjensidige work machine, retired
 30.11.2026.
 
-Codex hooks are in `.codex/hooks.json`. PreToolUse runs the agent-attribution
-block. The Stop hook auto-commits and
+Codex hooks are in `.codex/hooks.json`. PreToolUse runs the same three
+`.config/agent-hooks` scripts as Claude Code. The Stop hook auto-commits and
 pushes only when the current Git root is the local vault. New or changed hooks
 must still be reviewed by the user through `/hooks`; do not write trust hashes
 from an agent.
