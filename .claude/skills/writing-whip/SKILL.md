@@ -52,6 +52,9 @@ unfamiliar concepts clearly. Avoid hype and patronizing explanation.
   recaps that add nothing. Stop when the requested answer is complete.
 - Explain actual relations between ideas. Use contrast to correct a fact or clarify a real
   difference. Avoid setup-and-reveal reframing and self-answered questions used for drama.
+- Test two short adjacent sentences by inserting "because", "although" or "so" (Norwegian:
+  "fordi", "selv om", "så"). If one fits, write it in. If none fits without inventing the
+  relation, the pair only looks like an argument; state what is actually known.
 - Prefer plain verbs and specific nouns. Cut ornamental modifiers, stock transitions and
   vague significance claims. Keep modifiers that express real degree, timing or uncertainty.
 - Let sentence and paragraph length follow the thought. Avoid forced fragments, repetitive
@@ -74,6 +77,11 @@ Preserve Norwegian spelling and æ, ø, å, including uppercase forms.
 Compare rewritten passages with their originals before checking style. Confirm facts,
 scope, confidence and attribution. Revert changes that fail. Read the result for genre fit;
 a word-list match or detector score does not override correct meaning.
+
+For longer prose, ask of each paragraph: could it be pasted unchanged into someone else's
+text on the same topic? If yes, it carries no information specific to this author or
+case. Keep what is specific (a measurement, an event, a decision, a counterargument) and
+cut the rest. If nothing specific remains, report the missing material instead of padding.
 
 ## Related skills
 

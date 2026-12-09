@@ -90,6 +90,10 @@ or the subject appropriately names a system property. Never invent an actor to m
 Keep established terminology consistent and define it only when supplied context and audience need it.
 Missing comparison baselines or evidence are gaps to flag, not details to manufacture.
 
+Also revert an edit that smooths a rough, specific sentence into a blander one. Removing
+a concrete detail, an odd but accurate word or the author's humour loses information even
+when the claim survives.
+
 Revert an edit that fails this check. Remove ornamental emphasis only when its deletion
 does not weaken or strengthen the actual claim. A source that exists may still fail to support it.
 

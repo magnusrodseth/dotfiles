@@ -31,6 +31,24 @@ reads this file for sentence-level voice. It carries the one sanctioned exceptio
 to the hard bans below, since one-sentence paragraphs are correct on LinkedIn and
 appear in every post he has published. LinkedIn *DMs* stay here.
 
+## Long-form: collect the material before drafting
+
+A blog post, article or other long piece needs material only Magnus has. Before
+the first draft, make sure you have these four from him, the conversation or
+the vault:
+
+1. **The claim** in one sentence that someone could argue with.
+2. **The reader**: who they are and what they already know about the subject.
+3. **His specifics**: numbers he measured, what he built or ran, dates.
+4. **His friction**: what went wrong, what surprised him, or what changed his mind.
+
+Ask for whatever is missing in one batched question, then draft. Do not fill a
+gap with general prose on the topic; without these four, a draft reads like
+anyone else's. Short messages skip this step.
+
+When he supplies a dictated transcript or rough notes, they are the source. Keep
+his phrasings and order; clean up only what the medium requires.
+
 ## Hard bans - apply to EVERY register
 
 These override the verbatim samples. The samples are real and some of them break
