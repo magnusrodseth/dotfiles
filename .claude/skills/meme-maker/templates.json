@@ -714,5 +714,23 @@
     "use_when": "A streak just reset: the thing happened again",
     "source": null,
     "file": "zero-days-without.png"
+  },
+  "bernie-asking-custom": {
+    "name": "Bernie I Am Once Again Asking (egen tekst)",
+    "use_when": "Asking for the same thing yet again, with the baked English line replaced",
+    "source": "https://i.imgflip.com/3oevdk.jpg",
+    "file": "bernie-asking.jpg",
+    "boxes": [
+      {
+        "name": "text",
+        "x": 0.0,
+        "y": 0.785,
+        "w": 1.0,
+        "h": 0.215,
+        "style": "label",
+        "bg": "#1c1c1c",
+        "pad": 0.12
+      }
+    ]
   }
 }
