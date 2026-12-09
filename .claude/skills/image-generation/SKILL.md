@@ -1,11 +1,23 @@
 ---
 name: image-generation
-description: Generate and edit images via OpenAI's GPT Image 2.6 API. Use for requests to create, draw, edit, extend, combine, or remove backgrounds from images. Outputs PNG, JPEG, or WebP files to disk and requires OPENAI_API_KEY.
+description: Generate and edit images via OpenAI's GPT Image 2.6 API or Google's Nano Banana 3 (Gemini API). Use for requests to create, draw, edit, extend, combine, or remove backgrounds from images, or for 8K and multi-angle product shots. Outputs image files to disk.
 ---
 
-# Image Generation (OpenAI GPT Image 2.6)
+# Image Generation (OpenAI GPT Image 2.6 and Gemini Nano Banana 3)
 
-Generate images from text or edit existing images using OpenAI's GPT Image 2.6 models (released 04.11.2026). Run `scripts/generate.py`, which has no third-party Python dependencies.
+Generate images from text or edit existing images using OpenAI's GPT Image 2.6 models (released 04.11.2026) or Google's Nano Banana 3 (`gemini-nano-banana-3`, released 08.12.2026). Run `scripts/generate.py`, which has no third-party Python dependencies. The `--model` value picks the provider: `gemini-*` goes to the Gemini API, everything else to OpenAI.
+
+## Choosing a provider
+
+Both cost about the same per 1K image (Gemini $0.034 flat; OpenAI $0.025 low to $0.053 high at 1024x1024, checked 09.12.2026). Pick by capability:
+
+| Need | Use |
+|---|---|
+| Fast drafts, transparent background, masks, style presets | OpenAI Flare (default) |
+| 2K, 4K or 8K output, wide or tall ratios (up to 8:1) | Gemini Nano Banana 3 |
+| One real product kept consistent across angles from a few phone photos | Gemini Nano Banana 3 with `--edit-image` references (max 14) |
+
+Gemini has a prepaid balance with auto-reload off. When it runs out, requests fail with a billing error; tell the user instead of retrying.
 
 Use `gpt-image-2.6-flare` by default. It is OpenAI's fast model: with `--quality low` it returns in about six seconds. Use `gpt-image-2.6-sunburst` when detail, layout or edit accuracy matter more than latency. `--complexity low|medium|high` (2.6 only) sets how hard the model reasons about the prompt; the API uses `high` when omitted, so pass `low` or `medium` for simple assets to save time.
 
@@ -16,6 +28,32 @@ Use `gpt-image-2.6-flare` by default. It is OpenAI's fast model: with `--quality
 ```bash
 [ -n "$OPENAI_API_KEY" ] && echo ok || echo "set OPENAI_API_KEY first"
 ```
+
+Gemini needs no setup. The script uses `GEMINI_API_KEY` when set, and otherwise reads `op://Private/Gemini API Key - Image Generation/credential` from the personal 1Password account into its own process. The key never touches disk or the terminal. Expect a Touch ID prompt; on `authorization timeout`, rerun and approve promptly. Never `op read` the key yourself.
+
+## Quick start (Gemini)
+
+```bash
+~/.claude/skills/image-generation/scripts/generate.py \
+  "Studio product shot of this mug, three-quarter angle, soft daylight" \
+  --model gemini-nano-banana-3 --image-size 2K --aspect-ratio 4:3 \
+  --edit-image mug-front.jpg --edit-image mug-side.jpg
+```
+
+Gemini flags: `--image-size 1K|2K|4K|8K` (default 1K; 8K is Nano Banana 3 only) and `--aspect-ratio` (`1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`, `1:4`, `4:1`, `1:8`, `8:1`). `--n` and `--output` work as for OpenAI. The model picks the format (usually JPEG), so the script sets the extension from the returned MIME type. The OpenAI-only flags (`--size`, `--quality`, `--complexity`, `--background`, `--mask`, `--format` and others) are rejected with a Gemini model. `gemini-nano-banana-2.1` is also accepted, at the same price up to 4K. `--thinking minimal|medium|high` sets reasoning depth (API default medium).
+
+### Layer decomposition (Nano Banana 3 only)
+
+Splits one image into 3 to 6 full-canvas layers in one call, for parallax heroes (see the `scroll-craft` skill). There is no layer field: ask for it in the prompt, pass the source as `--edit-image`, and use `--thinking high`.
+
+```bash
+~/.claude/skills/image-generation/scripts/generate.py \
+  "Decompose this image into 4 separate full-canvas registered layers: background, mountains, rocks, the woman" \
+  --model gemini-nano-banana-3 --edit-image hero.jpg --thinking high --image-size 2K \
+  --output layers/hero.png
+```
+
+Writes `hero_1.jpeg` (layer 0, the inpainted opaque background) and then `hero_2.png` onward (foreground layers in z-order, transparent RGBA at their original position). Complex splits can take several minutes; the script's timeout is 300 s. Each layer is billed as an output image. Not yet tested end to end; verify the first run's layers visually.
 
 ## Quick start (text-to-image)
 
@@ -66,7 +104,7 @@ Multiple input images (up to 16) compose into a single output:
 
    If the user says "go" / "yes" / "ship it", run the script. If they tweak, redraft and re-confirm.
 
-3. Confirm `OPENAI_API_KEY` is set. If not, tell the user to `export OPENAI_API_KEY=...` and stop.
+3. For an OpenAI model, confirm `OPENAI_API_KEY` is set. If not, tell the user to `export OPENAI_API_KEY=...` and stop. Gemini needs no check.
 
 4. Decide generate vs. edit based on the request. Edit needs at least one `--edit-image`. For edits, the prompt should describe the *change*, not redescribe the whole image.
 
