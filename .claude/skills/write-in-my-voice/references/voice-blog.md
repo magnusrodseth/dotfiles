@@ -22,6 +22,9 @@ and confirmed it reads as him. When in doubt, match its rhythm and restraint.
 
 ## Structure
 
+Collect the claim, reader, specifics and friction first (see "Long-form: collect
+the material before drafting" in SKILL.md).
+
 - **Opening:** concrete and result-first, fitted to the actual subject. Not a
   grand claim. The kode24 open ("Jeg brukte en halvtime på oppsett...") is the
   model: state what happened and the numbers, then say what it means.

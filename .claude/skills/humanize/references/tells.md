@@ -75,6 +75,20 @@ Check English and Norwegian forms, including "ikke bare X, men Y".
 Recast empty dramatic setup when the underlying claim survives. A genuine rhetorical
 question or deliberate speech device can belong to the author's voice.
 
+### Juxtaposed sentences with no stated relation
+
+"The benchmark is saturated. The model still fails in production." Two short sentences
+side by side read as an argument without saying what causes what. Insert "because",
+"although" or "so" ("fordi", "selv om", "så"). If one fits and the author's meaning
+supports it, write it in. If none fits without guessing, flag the pair; do not choose
+a relation for the author.
+
+### Paragraphs that fit any text on the topic
+
+Ask whether the paragraph could be pasted unchanged into someone else's text on the same
+subject. If yes, it is a candidate for cutting at Full depth, or a gap to report when the
+author must supply the specific material. Do not invent the specific to save it.
+
 ### Padded triads and repeated openings
 
 Three near-synonyms may be padding; three distinct properties are information.
