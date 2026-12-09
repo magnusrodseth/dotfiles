@@ -4,7 +4,13 @@
   "type": "module",
   "description": "Parses ```mermaid blocks in gh PR and issue bodies before an agent posts them. Installed by check-mermaid-blocks.sh into ~/.cache/agent-hooks.",
   "dependencies": {
-    "jsdom": "25.0.1",
-    "mermaid": "11.4.1"
+    "jsdom": "29.1.1",
+    "mermaid": "11.17.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "overrides": {
+    "katex": "0.19.1"
   }
 }
