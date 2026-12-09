@@ -2,6 +2,5 @@
 @mintlify/cli
 @playwright/cli
 eas-cli
-expo-cli
 turbo
 vercel

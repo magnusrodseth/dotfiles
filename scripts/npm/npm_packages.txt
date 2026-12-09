@@ -1,6 +1,5 @@
 @googleworkspace/cli
 @playwright/cli
-@qodo/command
 @openai/codex
 @upstash/cli
 @williamzujkowski/strudel-mcp-server
