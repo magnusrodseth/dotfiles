@@ -1,0 +1,10 @@
+{
+  "name": "agent-hooks-check-mermaid",
+  "private": true,
+  "type": "module",
+  "description": "Parses ```mermaid blocks in gh PR and issue bodies before an agent posts them. Installed by check-mermaid-blocks.sh into ~/.cache/agent-hooks.",
+  "dependencies": {
+    "jsdom": "25.0.1",
+    "mermaid": "11.4.1"
+  }
+}

@@ -13,6 +13,11 @@
             "type": "command",
             "command": "bash \"$HOME/.config/agent-hooks/require-sensitive-review.sh\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.config/agent-hooks/check-mermaid-blocks.sh\"",
+            "timeout": 60
           }
         ]
       }
