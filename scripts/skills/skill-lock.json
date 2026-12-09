@@ -1310,16 +1310,6 @@
       "installedAt": "2026-11-02T20:20:47.795Z",
       "updatedAt": "2026-11-02T20:20:47.795Z"
     },
-    "retro": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/retro/SKILL.md",
-      "skillFolderHash": "335c1862a43da9d629abafdb79ca0c0de118be08",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-02T20:20:47.796Z",
-      "updatedAt": "2026-11-02T20:20:47.796Z"
-    },
     "wizard": {
       "source": "mattpocock/skills",
       "sourceType": "github",
