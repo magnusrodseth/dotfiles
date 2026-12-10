@@ -47,20 +47,27 @@ async function caption(page, text) {
 
 ## Spoken narration
 
-On macOS, add a voice track with the built-in `say`, so the reviewer can watch
-and listen. It needs no install and runs offline.
+Add an English voice track so the reviewer can watch and listen. Speak English
+even when the page is in another language, and write the captions in English
+to match. Everything runs locally and free:
 
-- Speak each caption from the sidecar: `say -v Samantha -o line-NN.aiff "<text>"`.
-  A caption too long to speak in its window gets a shorter `speech` text in the
-  sidecar; the caption on screen stays as recorded.
-- Measure each clip with `ffprobe`. When a clip is longer than its caption's
-  window, render it again with a higher rate (`say -r 220`, at most `-r 240`).
-  Still too long: shorten the `speech` text.
-- Place every clip at its caption's start and mix them into one AAC track:
-  `ffmpeg -i video.mp4 -i line-01.aiff ... -filter_complex
-  "[1]adelay=<ms>:all=1[a1];...;[a1][a2]...amix=inputs=N:normalize=0,apad[a]"
-  -map 0:v -map "[a]" -c:v copy -c:a aac -shortest narrated.mp4`.
-- Without macOS `say`, publish the captioned video silent.
+```bash
+uv run ~/.claude/skills/evidence/scripts/narrate.py video.mp4 video.captions.json -o narrated.mp4
+```
+
+- The default engine is Kokoro-82M (`kokoro-onnx`, Apache 2.0) with the voice
+  `af_heart`. The first run downloads the model (about 350 MB, checked by
+  SHA-256) to `~/.cache/evidence-tts/`; later runs work offline.
+- `--voice` picks another Kokoro voice, such as `am_michael` or `bf_emma`.
+- If Kokoro cannot load, the script falls back to macOS `say -v Samantha`.
+  `--engine say` forces that fallback.
+- Each cue's `speech` field, or its `text` when `speech` is absent, is spoken
+  at the cue's `start`. The script speeds a clip up (Kokoro to 1.3x, `say` to
+  rate 240) until it ends 0.2 s before its window closes. It prints one line
+  per cue and exits 1 when a clip still does not fit; then add a shorter
+  `speech` text for that cue and run it again. The caption on screen stays as
+  recorded.
+- With neither engine available, publish the captioned video silent.
 
 ## Check before publishing
 
