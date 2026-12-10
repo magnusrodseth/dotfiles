@@ -16,7 +16,9 @@ it. Record separate revisions and dirty-tree state for before and after.
 2. Use the same scenario on both revisions. A UI change gets a before and an
    after capture of every changed screen and viewport, placed as a pair in the
    PR body; this is the default, not an extra. Screenshots or short recordings
-   demonstrate UI behavior; sanitized request/response pairs, state transitions
+   demonstrate UI behavior. Every recording narrates its steps in a caption bar
+   at the bottom: follow [narrated video](references/narrated-video.md).
+   Sanitized request/response pairs, state transitions
    or measured probes demonstrate backend and infrastructure changes.
    Performance claims need numbers from the same realistic workload on both
    revisions, with several alternating runs. Report the before and after
