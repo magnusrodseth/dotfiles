@@ -7,6 +7,10 @@
 # reinstall all of them. The curl installers write to ~/.local/bin, which
 # .zshenv and install.sh's bootstrap_env() put first on PATH.
 #
+# --update moves the .NET SDK to the newest patch of its channel and deletes
+# the older patches. A plain run never updates it: any SDK of the channel
+# counts as ok.
+#
 #   claude        Claude Code CLI, native installer. The Brewfile's
 #                 `cask "claude"` is the desktop app, not this CLI.
 #   ntn           Notion CLI (ntn.dev).
@@ -20,14 +24,16 @@
 #
 # beautify-screenshot is not here: scripts/npm/npm_packages.txt installs it.
 #
-# Usage: install.sh [--force]
+# Usage: install.sh [--force | --update]
 
 set -uo pipefail
 
 force=0
+update=0
 case "${1-}" in
   "") ;;
   --force) force=1 ;;
+  --update) update=1 ;;
   *) sed -n 's/^# Usage: //p' "$0"; exit 2 ;;
 esac
 
@@ -76,10 +82,69 @@ else
 fi
 
 DOTNET_CHANNEL=10.0
-if [ "$force" -eq 0 ] && "$HOME/.dotnet/dotnet" --list-sdks 2>/dev/null | grep -q "^${DOTNET_CHANNEL%.0}\."; then
+DOTNET_MAJOR="${DOTNET_CHANNEL%%.*}"
+DOTNET_DIR="$HOME/.dotnet"
+
+dotnet_sdks() { "$DOTNET_DIR/dotnet" --list-sdks 2>/dev/null | awk '{print $1}'; }
+dotnet_has_major() { grep -q "^${DOTNET_MAJOR}\." <<<"$(dotnet_sdks)"; }
+# Previews (10.0.100-rc.2...) are skipped: sort -V ranks them above their release.
+dotnet_newest_sdk() { dotnet_sdks | grep -v -- - | sort -V | tail -1; }
+
+# Copying the host to a new inode revived it after an in-place update was
+# SIGKILLed (exit 137) on 11.12.2026. A clean test did not reproduce that, so
+# the --list-sdks check after it is what decides success.
+dotnet_install() {
+  curl -fsSL https://dot.net/v1/dotnet-install.sh |
+    bash -s -- --channel "$DOTNET_CHANNEL" --install-dir "$DOTNET_DIR" >/dev/null || return 1
+  rm -f "$DOTNET_DIR/dotnet.new" &&
+    cp -p "$DOTNET_DIR/dotnet" "$DOTNET_DIR/dotnet.new" &&
+    mv -f "$DOTNET_DIR/dotnet.new" "$DOTNET_DIR/dotnet" || return 1
+  dotnet_has_major
+}
+
+# Only the folders the SDK and runtime installers write. Workload packs are
+# left alone, because their versions do not follow the runtime's. Previews are
+# never chosen as newest and never deleted. A folder that resolves outside
+# ~/.dotnet through a symlink is skipped.
+dotnet_prune() {
+  local root dir path name newest
+  root="$(cd "$DOTNET_DIR" && pwd -P)" || return 1
+  for dir in "$DOTNET_DIR/sdk" "$DOTNET_DIR/host/fxr" "$DOTNET_DIR/templates" \
+    "$DOTNET_DIR"/shared/Microsoft.NETCore.App "$DOTNET_DIR"/shared/Microsoft.AspNetCore.App \
+    "$DOTNET_DIR"/packs/Microsoft.NETCore.App.Ref "$DOTNET_DIR"/packs/Microsoft.AspNetCore.App.Ref \
+    "$DOTNET_DIR"/packs/Microsoft.NETCore.App.Host.*; do
+    [ -d "$dir" ] || continue
+    case "$(cd "$dir" && pwd -P)" in "$root"/*) ;; *) continue ;; esac
+    newest="$(find "$dir" -mindepth 1 -maxdepth 1 -type d -name "${DOTNET_MAJOR}.*" ! -name '*-*' -exec basename {} \; | sort -V | tail -1)"
+    [ -n "$newest" ] || continue
+    for path in "$dir/$DOTNET_MAJOR".*; do
+      name="$(basename "$path")"
+      case "$name" in "$newest" | *-*) continue ;; esac
+      [ -d "$path" ] || continue
+      if rm -rf "$path"; then
+        [ "$dir" = "$DOTNET_DIR/sdk" ] && rm -f "$DOTNET_DIR/$name".* "$DOTNET_DIR/${name}_"*
+        echo "removed .NET ${dir#"$DOTNET_DIR"/}/$name"
+      else
+        echo "FAILED  remove .NET ${dir#"$DOTNET_DIR"/}/$name" >&2
+        failed+=(".NET prune")
+      fi
+    done
+  done
+}
+
+before="$(dotnet_newest_sdk)"
+if [ "$force" -eq 0 ] && [ "$update" -eq 0 ] && dotnet_has_major; then
   echo "ok      .NET SDK $DOTNET_CHANNEL"
-elif curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel "$DOTNET_CHANNEL" --install-dir "$HOME/.dotnet" >/dev/null; then
-  echo "added   .NET SDK $DOTNET_CHANNEL"
+elif dotnet_install; then
+  after="$(dotnet_newest_sdk)"
+  if [ "$after" = "$before" ]; then
+    echo "ok      .NET SDK $after"
+  elif [ -n "$before" ]; then
+    echo "updated .NET SDK $before -> $after"
+  else
+    echo "added   .NET SDK $after"
+  fi
+  [ "$update" -eq 1 ] && dotnet_prune
 else
   echo "FAILED  .NET SDK $DOTNET_CHANNEL" >&2
   failed+=(".NET SDK")
