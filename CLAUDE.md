@@ -36,8 +36,9 @@ Steps, in order:
 8. npm global packages from `scripts/npm/npm_packages.txt` (this is where `gws`,
    `ctx7`, `agent-browser` and `playwriter` come from; skills depend on them)
 9. Standalone CLIs from `scripts/standalone/install.sh`: Claude Code's native
-   installer (the `claude` cask is the desktop app, not the CLI), `ntn`, and
-   uv tools (`basedpyright`)
+   installer (the `claude` cask is the desktop app, not the CLI), `ntn`, uv
+   tools (`basedpyright`), the .NET SDK into `~/.dotnet`, and the Azure
+   Artifacts credential provider
 10. Agent skills from `scripts/skills/skill-lock.json`
 11. Link dotfiles-authored skills into `~/.agents/skills/`, then mirror that
     whole root into `~/.claude/skills/`
@@ -79,6 +80,7 @@ brew bundle                                   # Homebrew packages and fonts
 bash scripts/cargo/packages.sh install        # Install Cargo packages
 bash scripts/pnpm/packages.sh install         # Install pnpm packages
 bash scripts/npm/packages.sh install          # Install npm global packages
+bash scripts/standalone/install.sh --update   # .NET SDK to its channel's newest patch, prune older
 bash scripts/skills/packages.sh install       # Restore agent skills from lock file
 bash scripts/skills/validate-skills.sh --links  # SKILL.md frontmatter + symlinks
 
