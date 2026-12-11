@@ -61,7 +61,23 @@ When a repro needs a network service, deployed config or credentials, mark it
 run.
 
 Rank findings by severity. When the repo has a `REVIEW.md`, its rules set the
-severity, and each finding names the rule it rests on. No style or naming findings. When a repro goes
+severity, and each finding names the rule it rests on. Otherwise use this scale:
+
+- **critical**: an unauthenticated or low-privilege attacker gets code
+  execution, an authentication bypass, or broad read or write access to other
+  principals' data.
+- **high**: an attacker crosses a trust boundary with a serious result: another
+  user's or tenant's data, more privilege, secrets, stored script injection, a
+  stop of a shared service with one small request, or a security control the
+  diff drops or lets fail open without an error (certificate, signature or token
+  check, authentication, an allowlist).
+- **medium**: a real defect with strong preconditions or a limited result.
+- **low**: a small result: a missing limit, a narrow race, data of low value.
+
+Rate the result for a deployment that uses the code as documented. Do not lower
+it because only some deployments use the feature, or because the attacker needs
+the position the code exists to defend against (a network position for
+transport security, a hostile file for a parser). No style or naming findings. When a repro goes
 green, drop the finding or keep it at low confidence with the reason. When
 nothing survives, say "no findings" instead of padding the list.
 
@@ -78,6 +94,25 @@ Look for:
 - tests that pass without exercising the claim they are named for.
 
 ## Security
+
+Go through every hunk, removed lines first, and answer the question that fits:
+
+- **Removed or weakened check, or a refactor that drops lines**: what did the
+  old lines guarantee? Is that guarantee still enforced on every path to the
+  operation?
+- **Changed contract** (signature, default, return or error behaviour, type,
+  encoding, units, nullability, locking): which callers relied on the old one?
+- **Changed comparison, parser or normaliser**: can the check and the use now
+  disagree on the same input (case, encoding, canonical form, length, integer
+  width, time)?
+- **One operation, several paths** (transports, formats, modes): does every
+  security option reach every path?
+
+A missing limit on size, rate or attempts is still a finding, and so is one
+that needs a race or a precondition. Give it the severity that fits instead of
+dropping it. Configuration, rules or templates that one tenant or user writes
+are input from that party when their effect reaches another tenant or the
+platform.
 
 Look for:
 - injection: SQL, shell, template, path traversal, SSRF, and prompt injection
