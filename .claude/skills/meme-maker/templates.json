@@ -732,5 +732,37 @@
         "pad": 0.12
       }
     ]
+  },
+  "bell-curve-wide": {
+    "name": "Bell Curve (wide middle)",
+    "use_when": "Bell curve where the midwit says a wall of text",
+    "source": "https://i.imgflip.com/8tw3vb.png",
+    "file": "bell-curve.png",
+    "boxes": [
+      {
+        "name": "left",
+        "x": 0.0,
+        "y": 0.36,
+        "w": 0.3,
+        "h": 0.18,
+        "style": "plain"
+      },
+      {
+        "name": "middle",
+        "x": 0.01,
+        "y": 0.0,
+        "w": 0.98,
+        "h": 0.15,
+        "style": "plain"
+      },
+      {
+        "name": "right",
+        "x": 0.7,
+        "y": 0.3,
+        "w": 0.3,
+        "h": 0.18,
+        "style": "plain"
+      }
+    ]
   }
 }
