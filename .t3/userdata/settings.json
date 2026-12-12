@@ -221,7 +221,7 @@
     },
     "claudeAgent": {
       "driver": "claudeAgent",
-      "enabled": true,
+      "enabled": false,
       "usageAccess": "allowed",
       "config": {
         "binaryPath": "claude",
@@ -253,7 +253,8 @@
     "claudeAgent_pureservice": {
       "driver": "claudeAgent",
       "displayName": "Claude (Pureservice)",
-      "enabled": false
+      "enabled": true,
+      "usageAccess": "allowed"
     }
   }
 }
