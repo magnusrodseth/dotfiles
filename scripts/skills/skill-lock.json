@@ -1529,6 +1529,16 @@
       "skillFolderHash": "e84b18df18fa855d5a43642db60d37287599c839",
       "installedAt": "2026-12-15T10:03:43.622Z",
       "updatedAt": "2026-12-15T10:03:43.622Z"
+    },
+    "refine-taste": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "skillPath": "skills/refine-taste/SKILL.md",
+      "skillFolderHash": "4a642f66005345f4ebb0c00e2e2010de8412c7ed",
+      "installedAt": "2026-12-15T10:06:42.179Z",
+      "updatedAt": "2026-12-15T10:06:42.179Z"
     }
   },
   "lastSelectedAgents": [
