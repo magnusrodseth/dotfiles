@@ -1519,6 +1519,16 @@
       "skillFolderHash": "dfe1caace864e8a5db1719c4440633cd7f2f7e83",
       "installedAt": "2026-11-30T20:21:41.100Z",
       "updatedAt": "2026-11-30T20:21:41.100Z"
+    },
+    "extract-taste": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "skillPath": "skills/extract-taste/SKILL.md",
+      "skillFolderHash": "e84b18df18fa855d5a43642db60d37287599c839",
+      "installedAt": "2026-12-15T10:03:43.622Z",
+      "updatedAt": "2026-12-15T10:03:43.622Z"
     }
   },
   "lastSelectedAgents": [
