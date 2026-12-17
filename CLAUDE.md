@@ -334,10 +334,11 @@ scripts/agents/rules/          .claude/  .codex/  opencode/
   outbound-messages.md            x         x
   email-filing.md                 x         x
   containers.md                   x         x         x
+  turn-status.md                  x         x         x
 ```
 
 Each target takes its own list, in `MANIFEST`. OpenCode is deliberately thin: it
-carries the output rules, `calendar-titles`, `context7`, `git-authorship`, `containers`, and the shared
+carries the output rules, `calendar-titles`, `context7`, `git-authorship`, `containers`, `turn-status`, and the shared
 refactoring workflow.
 `no-slop.md` and `github-refs.md` govern every sentence it writes. `refactoring.md`
 keeps refactoring review consistent across agents. Widen its list on purpose,
