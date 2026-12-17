@@ -67,10 +67,11 @@ RULES_DIR="scripts/agents/rules"
 # git-authorship was added 18.11.2026: OpenCode makes commits too.
 # containers was added 28.11.2026: OpenCode runs docker too, and must not
 # reinstall Docker Desktop.
+# turn-status was added 17.12.2026: it governs the last line of every response.
 MANIFEST="
-.claude/CLAUDE.md:dev-server,task-completion,refactoring,writing-style,no-slop,norwegian,github-refs,file-links,calendar-titles,context7,t3-browser,code-repo-workflow,git-authorship,durable-agents,outbound-messages,email-filing,containers
-.codex/AGENTS.md:dev-server,task-completion,refactoring,writing-style,no-slop,norwegian,github-refs,file-links,calendar-titles,context7,t3-browser,code-repo-workflow,git-authorship,durable-agents,outbound-messages,email-filing,containers
-.config/opencode/AGENTS.md:refactoring,writing-style,no-slop,github-refs,file-links,calendar-titles,context7,git-authorship,containers
+.claude/CLAUDE.md:dev-server,task-completion,refactoring,writing-style,no-slop,norwegian,github-refs,file-links,calendar-titles,context7,t3-browser,code-repo-workflow,git-authorship,durable-agents,outbound-messages,email-filing,containers,turn-status
+.codex/AGENTS.md:dev-server,task-completion,refactoring,writing-style,no-slop,norwegian,github-refs,file-links,calendar-titles,context7,t3-browser,code-repo-workflow,git-authorship,durable-agents,outbound-messages,email-filing,containers,turn-status
+.config/opencode/AGENTS.md:refactoring,writing-style,no-slop,github-refs,file-links,calendar-titles,context7,git-authorship,containers,turn-status
 "
 
 TMPDIR_RUN="$(mktemp -d)"
