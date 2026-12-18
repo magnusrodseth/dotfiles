@@ -14,6 +14,7 @@ Pipeline, each step recorded as a stage with its real status:
   macos     pending macOS updates
   crypto    post-quantum readiness: SSH keys, git signing, SSH/TLS key
             exchange, rustls providers, private keys committed to own repos
+  release-age  npm, pnpm, pip, uv and bun skip releases younger than 3 days
   news      headless `claude -p` web search, structured output, no local tools
   weekly    (Fridays, or --weekly) moderate/low counts and freshness digest
   upstream  for reported machine findings: does the latest top-level release
@@ -1351,6 +1352,85 @@ def crypto_checks(home: Path, repos: list[dict]) -> list[dict]:
     return check_ssh_keys(home) + check_allowed_signers(home) + check_ssh_kex() + check_runtimes() + check_repo_crypto(repos)
 
 
+# --------------------------------------------------------------------------- release age
+# Every package manager here must skip versions younger than three days, so a
+# hijacked release is usually yanked before it reaches this machine. The
+# settings live in stowed dotfiles, except npm's (~/.npmrc holds the auth token).
+
+RELEASE_AGE_MIN_S = 3 * 86400
+_UNIT_S = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800}
+
+
+def duration_seconds(text) -> int | None:
+    """Seconds in a relative duration: `3 days` (uv) or ISO 8601 `P3D`/`PT72H` (uv, pip).
+    An absolute date, which never moves forward, returns None."""
+    t = str(text or "").strip().strip('"').lower()
+    m = re.fullmatch(r"(\d+)\s*(second|minute|hour|day|week)s?", t)
+    if m:
+        return int(m.group(1)) * _UNIT_S[m.group(2)]
+    m = re.fullmatch(r"p(?:(\d+)w)?(?:(\d+)d)?(?:t(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?)?", t)
+    if m and any(m.groups()):
+        w, d, h, mi, s = (int(g or 0) for g in m.groups())
+        return ((w * 7 + d) * 24 + h) * 3600 + mi * 60 + s
+    return None
+
+
+def _toml_get(path: Path, *keys):
+    try:
+        node = tomllib.loads(path.read_text())
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    for k in keys:
+        node = node.get(k) if isinstance(node, dict) else None
+    return node
+
+
+def release_age_settings(home: Path, env: dict, which=shutil.which, runner=run) -> list[tuple[str, str, int | None]]:
+    """(tool, where, seconds) for each installed package manager. Tools are asked
+    for their effective value where they can report it, from $HOME so no
+    project config interferes; uv and bun are read from their global files."""
+    xdg = Path(env.get("XDG_CONFIG_HOME") or home / ".config")
+
+    def ask(cmd: list[str]) -> str:
+        r = runner(cmd, timeout=30, cwd=home)
+        return r.stdout.strip() if r.returncode == 0 else ""
+
+    out = []
+    if which("npm"):
+        v = ask(["npm", "config", "get", "min-release-age"])
+        out.append(("npm", "npm config min-release-age", int(v) * 86400 if v.isdigit() else None))
+    if which("pnpm"):
+        v = ask(["pnpm", "config", "get", "minimumReleaseAge"])
+        out.append(("pnpm", "pnpm config minimumReleaseAge", int(v) * 60 if v.isdigit() else None))
+    if which("pip3"):
+        v = ask(["pip3", "config", "get", "global.uploaded-prior-to"])
+        out.append(("pip", "pip config global.uploaded-prior-to", duration_seconds(v)))
+    if which("uv"):
+        p = xdg / "uv/uv.toml"
+        out.append(("uv", str(p), duration_seconds(_toml_get(p, "exclude-newer"))))
+    if which("bun"):
+        # Shells set XDG_CONFIG_HOME and read the first file; apps started
+        # from the Dock do not, and read the second. Both must hold.
+        for p in dict.fromkeys([xdg / ".bunfig.toml", home / ".bunfig.toml"]):
+            v = _toml_get(p, "install", "minimumReleaseAge")
+            out.append(("bun", str(p), v if isinstance(v, int) and not isinstance(v, bool) else None))
+    return out
+
+
+def check_release_age(settings: list[tuple[str, str, int | None]]) -> list[dict]:
+    out = []
+    for tool, where, secs in settings:
+        if secs is not None and secs >= RELEASE_AGE_MIN_S:
+            continue
+        now = "er ikke satt" if not secs else f"er bare {secs / 86400:.1f} dager"
+        out.append(crypto_rec("release-age", where,
+                              f"{tool} installerer nye versjoner uten 3 dagers ventetid ({where} {now}), "
+                              "så en kapret release kan nå maskinen før den trekkes.",
+                              "Kjør `stow --restow .` i ~/dotfiles" if tool != "npm"
+                              else "Kjør `npm config set min-release-age 3`"))
+    return out
+
+
 # --------------------------------------------------------------------------- report
 
 
@@ -1441,7 +1521,7 @@ def render_markdown(rep: dict) -> str:
     if rep["macos_updates"]:
         L += ["## Nye macOS-oppdateringer", ""] + [f"- {u} (`softwareupdate -i \"{u}\"`)" for u in rep["macos_updates"]] + [""]
     if rep.get("crypto"):
-        L += [f"## Kryptografi og post-kvante ({len(rep['crypto'])})", ""]
+        L += [f"## Kryptografi og min-age ({len(rep['crypto'])})", ""]
         for c in rep["crypto"]:
             L += [f"- {c['text']}", f"  - Tiltak: {c['fix']}"]
         L.append("")
@@ -1457,7 +1537,7 @@ def render_markdown(rep: dict) -> str:
                 L.append(f"\n**{title} ({len(w[key])}):** " + ", ".join(w[key][:40]) + (" …" if len(w[key]) > 40 else ""))
         known = w.get("crypto_known") or []
         if known:
-            L.append(f"\n**Kryptografi, kjent ({len(known)}):**")
+            L.append(f"\n**Kryptografi og min-age, kjent ({len(known)}):**")
             L += [f"- {'' if c['tier'] == 'finding' else '(info) '}{c['text']}" for c in known]
         for n in w["notes"]:
             L.append(f"- merknad: {n}")
@@ -1645,6 +1725,13 @@ def _main(args, t_start: float) -> int:
         s.detail = f"{sum(r['tier'] == 'finding' for r in recs)} findings, {sum(r['tier'] == 'info' for r in recs)} info"
         return recs
     crypto = ctx.guarded("crypto", crypto_stage, [])
+
+    def release_age_stage(s):
+        settings = release_age_settings(HOME, dict(os.environ))
+        recs = check_release_age(settings)
+        s.detail = f"{len(settings) - len(recs)}/{len(settings)} ok"
+        return recs
+    crypto += ctx.guarded("release-age", release_age_stage, [])
 
     def news_stage(s):
         if args.no_news:

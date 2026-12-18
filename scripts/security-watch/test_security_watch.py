@@ -640,8 +640,58 @@ class Crypto(unittest.TestCase):
     def test_crypto_section_renders(self):
         rec = sw.crypto_rec("git-allowed-signers", "~/.ssh/allowed_signers", "mangler fil", "lag den")
         md = sw.render_markdown({**REPORT, "crypto": [rec]})
-        self.assertIn("## Kryptografi og post-kvante (1)", md)
+        self.assertIn("## Kryptografi og min-age (1)", md)
         self.assertIn("Tiltak: lag den", md)
+
+
+class ReleaseAge(unittest.TestCase):
+    def test_duration_seconds(self):
+        self.assertEqual(sw.duration_seconds("3 days"), 259200)
+        self.assertEqual(sw.duration_seconds('"1 week"'), 604800)
+        self.assertEqual(sw.duration_seconds("P3D"), 259200)
+        self.assertEqual(sw.duration_seconds("PT72H"), 259200)
+        self.assertEqual(sw.duration_seconds("24 hours"), 86400)
+        self.assertIsNone(sw.duration_seconds("2026-12-01T00:00:00Z"))
+        self.assertIsNone(sw.duration_seconds("P"))
+        self.assertIsNone(sw.duration_seconds(None))
+
+    def _settings(self, home: Path, answers: dict, env=None):
+        def runner(cmd, **_):
+            v = answers.get(cmd[0])
+            return subprocess.CompletedProcess(cmd, 0 if v is not None else 1, stdout=f"{v}\n" if v else "", stderr="")
+        return sw.release_age_settings(home, env or {}, which=lambda _: "/bin/x", runner=runner)
+
+    def test_all_set(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d)
+            (home / ".config/uv").mkdir(parents=True)
+            (home / ".config/uv/uv.toml").write_text('exclude-newer = "3 days"\n')
+            bunfig = "[install]\nminimumReleaseAge = 259200\n"
+            (home / ".bunfig.toml").write_text(bunfig)
+            (home / ".config/.bunfig.toml").write_text(bunfig)
+            s = self._settings(home, {"npm": "3", "pnpm": "4320", "pip3": "P3D"})
+            self.assertEqual([t for t, _, _ in s], ["npm", "pnpm", "pip", "uv", "bun", "bun"])
+            self.assertEqual(sw.check_release_age(s), [])
+
+    def test_missing_and_short(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d)
+            (home / ".bunfig.toml").write_text("[install]\nminimumReleaseAge = 3600\n")
+            s = self._settings(home, {"npm": "null", "pnpm": "1440", "pip3": "2026-12-01"})
+            recs = sw.check_release_age(s)
+            self.assertEqual(sorted(r["subject"] for r in recs),
+                             sorted(["npm config min-release-age", "pnpm config minimumReleaseAge",
+                                     "pip config global.uploaded-prior-to", str(home / ".config/uv/uv.toml"),
+                                     str(home / ".config/.bunfig.toml"), str(home / ".bunfig.toml")]))
+            pnpm = next(r for r in recs if r["subject"].startswith("pnpm"))
+            self.assertIn("bare 1.0 dager", pnpm["text"])
+            self.assertIn("npm config set", next(r for r in recs if r["subject"].startswith("npm"))["fix"])
+
+    def test_xdg_and_home_bunfig_are_one_path_when_equal(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d)
+            s = self._settings(home, {}, env={"XDG_CONFIG_HOME": str(home)})
+            self.assertEqual([w for t, w, _ in s if t == "bun"], [str(home / ".bunfig.toml")])
 
 
 if __name__ == "__main__":

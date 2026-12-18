@@ -490,6 +490,18 @@ run in a git project gets its own worktree and branch, one per day.
   everything else waits for the Friday digest. Only keys not reported before
   count, and the triage tier is part of the key, so a known moderate that
   lands in KEV is reported again. A key unseen for 30 days is forgotten.
+- **Release age (`release-age` stage, added 18.12.2026):** every package
+  manager skips versions younger than 3 days, so a hijacked release is usually
+  yanked before it lands here. The settings are stowed: `.config/uv/uv.toml`,
+  `.config/pip/pip.conf`, `.config/pnpm/config.yaml` (pnpm 12 reads settings
+  there, not from `rc`) and `.bunfig.toml`. `.config/.bunfig.toml` is a symlink
+  to it, because a shell sets `XDG_CONFIG_HOME` and bun then reads only that
+  path, while apps started from the Dock read `~/.bunfig.toml`. npm is set by
+  `install.sh` with `npm config set`, because `~/.npmrc` holds the auth token.
+  The stage asks npm, pnpm and pip for their effective value and reads the uv
+  and bun files. A missing or shorter setting is a finding, reported in the
+  same section as crypto and deduped the same way. To take a same-day fix, override
+  one command: `--min-release-age=0` (npm), `UV_EXCLUDE_NEWER=false` (uv).
 - **Post-quantum readiness (`crypto` stage, added 03.12.2026):** after the
   US ONCD/NSA/CISA statement of 02.12.2026 urging a fast move to NIST PQC.
   It checks only crypto this machine controls: SSH private keys in `~/.ssh`

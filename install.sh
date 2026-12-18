@@ -116,6 +116,9 @@ cargo_packages() {
 }
 pnpm_packages()       { bash scripts/pnpm/packages.sh install; }
 npm_packages()        { bash scripts/npm/packages.sh install; }
+# ~/.npmrc holds the registry auth token, so it is not stowed; set the one
+# setting in place. The other package managers get theirs from stowed files.
+npm_release_age()     { npm config set min-release-age 3; }
 standalone_clis()     { bash scripts/standalone/install.sh; }
 agent_skills()        { bash scripts/skills/packages.sh install; }
 link_dotfiles_skills(){ bash scripts/skills/link-dotfiles-skills.sh; }
@@ -147,6 +150,7 @@ run_step "Sync shared agent rules"            sync_agent_rules
 run_step "Create symlinks with stow"          stow_symlinks
 run_step "Install Homebrew packages"          brew_packages
 run_step "Install Cargo packages"             cargo_packages
+run_step "Set npm min-release-age (3 days)"   npm_release_age
 run_step "Install pnpm packages"              pnpm_packages
 run_step "Install npm global packages"        npm_packages
 run_step "Install standalone CLIs"            standalone_clis
