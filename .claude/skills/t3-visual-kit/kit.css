@@ -61,10 +61,10 @@
    its right edge stays straight. A border-left would curve on both sides. */
 .vk-callout {
   position: relative; overflow: hidden; --bar: var(--info);
-  border-radius: var(--radius); padding: 12px 16px 12px 19px; font-size: 13px;
+  border-radius: var(--radius); padding: 12px 16px 12px 20px; font-size: 13px;
   background: color-mix(in oklab, var(--info) 10%, transparent);
 }
-.vk-callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--bar); }
+.vk-callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--bar); }
 .vk-callout.success { --bar: var(--success); background: color-mix(in oklab, var(--success) 10%, transparent); }
 .vk-callout.warning { --bar: var(--warning); background: var(--warning-surface); }
 .vk-callout.danger { --bar: var(--destructive); background: var(--destructive-surface); }
