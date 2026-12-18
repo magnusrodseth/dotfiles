@@ -1,6 +1,8 @@
 /* t3-visual-kit: display components for T3 Code html_render pages.
    Colors come only from the theme variables T3 injects on :root, so every page
-   follows the user's T3 theme in light and dark mode. */
+   follows the user's T3 theme in light and dark mode.
+   T3's dark --muted, --secondary and --code-background are almost equal to
+   --card, so neutral surfaces mix --foreground instead. */
 
 .vk { display: flex; flex-direction: column; gap: 16px; }
 .vk * { box-sizing: border-box; }
@@ -31,7 +33,7 @@
 .vk-badge {
   display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 18px;
-  background: var(--secondary); color: var(--secondary-foreground);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent); color: var(--foreground);
 }
 .vk-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
 .vk-badge.plain::before { display: none; }
@@ -55,13 +57,17 @@
 .vk-list > li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .vk-list > li:last-child { border-bottom: 0; }
 
+/* The bar is clipped by the rounded box: its left edge follows the corners,
+   its right edge stays straight. A border-left would curve on both sides. */
 .vk-callout {
-  border-radius: var(--radius); padding: 12px 16px; font-size: 13px;
-  border-left: 3px solid var(--info); background: color-mix(in oklab, var(--info) 10%, transparent);
+  position: relative; overflow: hidden; --bar: var(--info);
+  border-radius: var(--radius); padding: 12px 16px 12px 19px; font-size: 13px;
+  background: color-mix(in oklab, var(--info) 10%, transparent);
 }
-.vk-callout.success { border-color: var(--success); background: color-mix(in oklab, var(--success) 10%, transparent); }
-.vk-callout.warning { border-color: var(--warning); background: var(--warning-surface); }
-.vk-callout.danger { border-color: var(--destructive); background: var(--destructive-surface); }
+.vk-callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--bar); }
+.vk-callout.success { --bar: var(--success); background: color-mix(in oklab, var(--success) 10%, transparent); }
+.vk-callout.warning { --bar: var(--warning); background: var(--warning-surface); }
+.vk-callout.danger { --bar: var(--destructive); background: var(--destructive-surface); }
 .vk-callout strong { display: block; margin-bottom: 2px; }
 
 .vk-progress { height: 6px; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; }
@@ -84,9 +90,9 @@
 .vk-steps > li:last-child { padding-bottom: 0; }
 .vk-steps > li::before {
   content: ""; position: absolute; left: 2px; top: 5px; width: 10px; height: 10px;
-  border-radius: 50%; border: 2px solid var(--border); background: var(--background);
+  border-radius: 50%; border: 2px solid color-mix(in oklab, var(--foreground) 30%, transparent); background: var(--background);
 }
-.vk-steps > li::after { content: ""; position: absolute; left: 7px; top: 19px; bottom: 2px; width: 2px; background: var(--border); }
+.vk-steps > li::after { content: ""; position: absolute; left: 7px; top: 19px; bottom: 2px; width: 2px; background: color-mix(in oklab, var(--foreground) 15%, transparent); }
 .vk-steps > li:last-child::after { display: none; }
 .vk-steps > li.done::before { background: var(--success); border-color: var(--success); }
 .vk-steps > li.active::before { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 30%, transparent); }
@@ -98,11 +104,11 @@
 
 .vk-code {
   font-family: var(--font-mono); font-size: 12px; padding: 12px; margin: 0; overflow-x: auto;
-  background: var(--code-background); color: var(--code-foreground); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--code-foreground); border-radius: var(--radius);
 }
 .vk kbd, .vk code:not(.vk-code code) {
   font-family: var(--font-mono); font-size: 12px; padding: 1px 5px; border-radius: 4px;
-  background: var(--muted); border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent); border: 1px solid var(--border);
 }
 
 .vk-sep { height: 1px; background: var(--border); border: 0; margin: 0; }
