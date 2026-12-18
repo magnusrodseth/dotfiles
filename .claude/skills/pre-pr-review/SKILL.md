@@ -55,8 +55,7 @@ whatever its length.
 | not risky, not short | one reviewer with both sections | Standards and Spec, one reviewer each; one reviewer with both briefs when the spec fits on one screen or there is no spec |
 | not risky, short | one reviewer with both sections | one reviewer with both briefs, reporting under separate headings |
 
-Why: on [Aprende-AS/Eksamensportalen-Master-repo#205](https://github.com/Aprende-AS/Eksamensportalen-Master-repo/pull/205)
-(access checks plus transactions) Bugs and
+Why: on a client pull request with access checks plus transactions, Bugs and
 Security found largely the same defects independently, and Standards and Spec
 each caught something no other reviewer did. The Bugs/Security overlap is
 redundancy worth paying for only where a missed defect is expensive.
