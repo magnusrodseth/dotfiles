@@ -1,16 +1,16 @@
 ---
 name: t3-visual-kit
-description: Builds T3 Code html_render pages from a fixed component kit (cards, stat tiles, badges, tables, bar charts, steps, callouts) styled only with the shadcn-style theme variables T3 injects, so every visual reply looks the same and follows the T3 theme in light and dark. Use whenever you are about to call html_render or html_preview in T3 Code, or are asked for a chart, dashboard, status card, table or other visual reply in a T3 thread.
+description: Builds T3 Code html_render pages from a fixed component kit (cards, stat tiles with sparklines, badges, tables, bar and share charts, heatmaps, gantt, agent traces, file trees, steps, callouts) styled only with the shadcn-style theme variables T3 injects, so every visual reply looks the same and follows the T3 theme in light and dark. Use whenever you are about to call html_render or html_preview in T3 Code, or are asked for a chart, dashboard, status card, table or other visual reply in a T3 thread.
 ---
 
 # T3 visual kit
 
-T3 injects shadcn-named CSS variables (`--background`, `--card`, `--primary`, `--muted-foreground`, `--border`, `--success`, `--warning`, `--destructive`, `--info`, `--chart-1` to `--chart-6`, `--radius`, `--font-sans`, `--font-mono`) into every render. [kit.css](kit.css) turns them into `vk-*` component classes. Write only the body markup with those classes. Do not write your own CSS for anything the kit covers, and never use a fixed color.
+T3 injects shadcn-named CSS variables (`--background`, `--card`, `--primary`, `--muted-foreground`, `--border`, `--success`, `--warning`, `--destructive`, `--info`, `--chart-1` to `--chart-6`, `--radius`, `--font-sans`, `--font-mono`) into every render. [kit.css](kit.css) turns them into `vk-*` component classes, and [kit.js](kit.js) draws the `data-*` components from plain numbers. Write only the body markup with those classes. Do not write your own CSS for anything the kit covers, and never use a fixed color.
 
 ## Steps
 
 1. **Write the body fragment** to a file in the scratchpad, using the components below. No `<html>`, `<head>` or outer wrapper; the script adds them.
-2. **Wrap it:** `bash ~/.agents/skills/t3-visual-kit/scripts/wrap.sh body.html page.html [head.html]`. The optional head file holds extra `<script>` tags, for example a chart library from a CDN.
+2. **Wrap it** (inlines kit.css and kit.js): `bash ~/.agents/skills/t3-visual-kit/scripts/wrap.sh body.html page.html [head.html]`. The optional head file holds extra `<script>` tags, for example a chart library from a CDN.
 3. **Preview** with `html_preview` on `page.html`, once with `appearance: "dark"` and once with `"light"`. Read the screenshot and the console. Done means: no console errors, no clipped or overlapping text, and both themes readable.
 4. **Render** with `html_render`, passing the `contentHeight` from the preview as `height`. Without Full access, pass the file's content as `html` instead of `path`.
 
@@ -31,8 +31,16 @@ T3 injects shadcn-named CSS variables (`--background`, `--card`, `--primary`, `-
 | Diff stat | `<span class="vk-diff"><span class="add">+120</span> <span class="del">−34</span></span>` |
 | Code | `<pre class="vk-code"><code>…</code></pre>`; inline `<code>` and `<kbd>` are styled |
 | Text | `vk-muted`, `vk-small`, `vk-mono`; `<hr class="vk-sep">` |
+| Sparkline | `<div data-spark="42,51,38,66"></div>` as the last child of a stat tile; `data-c="var(--destructive)"` sets the color |
+| Share of a whole | `<div class="vk-dist"><span style="--v:52;--c:var(--chart-1)"></span>…</div><div class="vk-legend"><span style="--c:var(--chart-1)">TypeScript<b>52%</b></span>…</div>` |
+| Heatmap | `<div class="vk-heat" data-heat="0,3,1,…"></div>`; values fill 7 rows column by column (one column per week); `style="--rows:24"` for hours; `data-max` caps the scale |
+| Agent trace | `<ul class="vk-trace"><li><span class="vk-tool">Edit</span><span>kit.css</span><span class="vk-trace-t">0,1 s</span></li></ul>`; `li.failed` marks an error |
+| Gantt / timeline | `<div class="vk-gantt"><span>Build</span><div class="vk-gantt-track"><span style="--s:0%;--w:22%"></span></div>…<div class="vk-gantt-axis"><span>0 s</span>…<span>120 s</span></div></div>` |
+| File tree with diff | `<div class="vk-tree"><div class="dir">src/</div><div style="--d:1"><span>app.ts</span><span class="vk-diff"><span class="add">+12</span></span></div></div>` |
 
-Bar `--value` is a percentage of the largest value; compute it, do not guess.
+Bar `--value` and gantt `--s`/`--w` are percentages of the largest value or the total span; compute them, do not guess. Use a share bar, not a pie or donut, for parts of a whole.
+
+Flowcharts and sequence diagrams do not belong in a render: write a ```` ```mermaid ```` block in the reply, which T3 draws in its own theme.
 
 ## Charts beyond bars
 
