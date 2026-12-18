@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wrap a body fragment in a full HTML document with kit.css inlined.
+# Wrap a body fragment in a full HTML document with kit.css and kit.js inlined.
 # Usage: bash wrap.sh <body.html> <out.html> [extra-head.html]
 set -euo pipefail
 
@@ -8,7 +8,9 @@ if [[ $# -lt 2 ]]; then
   exit 2
 fi
 
-kit="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/kit.css"
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+kit="$root/kit.css"
+kitjs="$root/kit.js"
 body="$1"
 out="$2"
 head="${3:-}"
@@ -24,7 +26,9 @@ head="${3:-}"
   [[ -n "$head" ]] && cat "$head"
   printf '</head><body>\n<div class="vk">\n'
   cat "$body"
-  printf '\n</div>\n</body></html>\n'
+  printf '\n</div>\n<script>\n'
+  cat "$kitjs"
+  printf '</script>\n</body></html>\n'
 } > "$out"
 
 echo "$out"
