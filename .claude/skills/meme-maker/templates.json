@@ -764,5 +764,53 @@
         "style": "plain"
       }
     ]
+  },
+  "gigachad": {
+    "boxes": [
+      {
+        "name": "top",
+        "x": 0.02,
+        "y": 0.0,
+        "w": 0.96,
+        "h": 0.15,
+        "style": "classic"
+      },
+      {
+        "name": "bottom",
+        "x": 0.02,
+        "y": 0.8,
+        "w": 0.96,
+        "h": 0.19,
+        "style": "classic"
+      }
+    ],
+    "name": "Gigachad",
+    "use_when": "Someone is effortlessly, absurdly good at something",
+    "source": "https://en.meming.world/images/en/1/18/Giga_Chad.jpg",
+    "file": "gigachad.jpg"
+  },
+  "pointing-mirror-guy": {
+    "boxes": [
+      {
+        "name": "top",
+        "x": 0.02,
+        "y": 0.01,
+        "w": 0.96,
+        "h": 0.2,
+        "style": "classic"
+      },
+      {
+        "name": "bottom",
+        "x": 0.02,
+        "y": 0.77,
+        "w": 0.96,
+        "h": 0.22,
+        "style": "classic"
+      }
+    ],
+    "name": "Pointing Mirror Guy",
+    "use_when": "Giving yourself a pep talk: reframing an unflattering label as a flattering one",
+    "source": "https://i.imgflip.com/1otri4.jpg",
+    "file": "pointing-mirror-guy.jpg"
   }
 }
