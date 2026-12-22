@@ -150,6 +150,7 @@ tmux_plugins() {
 }
 macos_defaults()      { bash scripts/macos/defaults.sh; }
 file_associations()   { bash scripts/macos/file-associations.sh apply; }
+wallpaper_rotation()  { bash scripts/macos/wallpaper-rotate.sh install; }
 bat_cache()           { bat cache --build; }
 
 run_step "Init git submodules"                init_submodules
@@ -174,6 +175,7 @@ run_step "Configure macOS defaults"           macos_defaults
 # apps it takes them away from (VS Code, Xcode) must be installed first or they
 # reclaim the bindings the next time LaunchServices rescans them.
 run_step "Set default apps for file types"    file_associations
+run_step "Set up wallpaper rotation"          wallpaper_rotation
 run_step "Build bat cache"                    bat_cache
 
 # --- summary -----------------------------------------------------------------

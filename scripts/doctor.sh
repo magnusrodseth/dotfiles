@@ -571,6 +571,15 @@ else
   pass "dotfiles repo guide not leaking into every session via ~/CLAUDE.md"
 fi
 
+section "Wallpaper rotation"
+out="$(bash scripts/macos/wallpaper-rotate.sh status 2>&1)"
+case $? in
+  0) pass "wallpaper rotation loaded and current" ;;
+  2) warn "$out (bash scripts/macos/wallpaper-rotate.sh install)" ;;
+  *) fail "wallpaper rotation drifted (bash scripts/macos/wallpaper-rotate.sh install)"
+     printf '%s\n' "$out" | sed 's/^/      /' ;;
+esac
+
 section "Repo hygiene (no runtime/backup cruft tracked)"
 # Tools drop backups (*.bak.*), caches (*-cache.json), and LMDB runtime DBs
 # (*.mdb) into stowed config dirs; a later `git add -A` sweeps them in. These
