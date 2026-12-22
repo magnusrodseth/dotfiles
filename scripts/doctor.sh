@@ -585,7 +585,15 @@ else
   printf '%s\n' "$cruft" | sed 's/^/      /'
 fi
 
-# The check above is directional: it catches generated junk leaking INTO the
+# This repo is public and T3 Code writes private values into a tracked file.
+if [ "$(git config filter.t3-settings.required)" = true ] && git config filter.t3-settings.clean >/dev/null &&
+  bash scripts/t3/clean-settings.sh check 2>/dev/null; then
+  pass "T3 settings filter active and committed copy clean"
+else
+  fail "T3 settings filter missing, or private values staged (bash install.sh)"
+fi
+
+# The check above for cruft is directional: it catches generated junk leaking INTO the
 # tree. The two below catch the opposite failure, authored work that never made
 # it out of the working directory - which is how doctor.sh itself shipped a call
 # to an untracked check-skill-integrity.sh and stayed broken on every clone.

@@ -1,0 +1,3 @@
+# Strips private and machine-local values before git stores these files.
+.t3/userdata/settings.json filter=t3-settings
+.t3/userdata/client-settings.json filter=t3-settings
