@@ -125,6 +125,13 @@ link_dotfiles_skills(){ bash scripts/skills/link-dotfiles-skills.sh; }
 configure_codex()     { bash scripts/codex/apply-profile.sh; }
 claude_mcp_servers()  { bash scripts/claude/mcp-servers.sh; }
 git_hooks()           { git config core.hooksPath scripts/githooks; git config agent.sensitiveReview true; }
+# required: a failing filter must stop `git add`, not store the unfiltered file.
+# With it set, git also refuses a checkout when smudge is undefined, hence cat.
+t3_settings_filter() {
+  git config filter.t3-settings.clean "bash scripts/t3/clean-settings.sh" &&
+    git config filter.t3-settings.smudge cat &&
+    git config filter.t3-settings.required true
+}
 app_store_apps()      { bash scripts/macos/install-app-store-apps.sh; }
 tmux_plugins() {
   # tpm needs a running server with at least one session. The previous version
@@ -159,6 +166,7 @@ run_step "Link dotfiles skills globally"      link_dotfiles_skills
 run_step "Configure Codex and ChatGPT Desktop" configure_codex
 run_step "Add Claude Code MCP servers"        claude_mcp_servers
 run_step "Enable repo git hooks"              git_hooks
+run_step "Enable T3 settings filter"          t3_settings_filter
 run_step "Install App Store apps"             app_store_apps
 run_step "Install tmux (tpm) plugins"         tmux_plugins
 run_step "Configure macOS defaults"           macos_defaults

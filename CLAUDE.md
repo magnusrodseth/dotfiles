@@ -50,11 +50,12 @@ Steps, in order:
     validates skills, rejects skills that duplicate a lock entry, checks script
     refs, and gitleaks-scans the staged diff; pre-push gitleaks-scans the
     pushed commits) and set `agent.sensitiveReview` for the agent review gate
-15. macOS App Store apps
-16. tmux plugin manager (tpm) setup
-17. macOS system defaults
-18. Default apps for developer file types (`scripts/macos/file-associations.sh`)
-19. bat cache build
+15. Enable the git filter that keeps private values out of T3 Code's settings
+16. macOS App Store apps
+17. tmux plugin manager (tpm) setup
+18. macOS system defaults
+19. Default apps for developer file types (`scripts/macos/file-associations.sh`)
+20. bat cache build
 
 install.sh must never source `~/.zshenv`. It did until 28.07.2026, and since
 that file is zsh (`typeset -U path`, `path=( ... )`), bash 3.2 died on it under
@@ -150,6 +151,11 @@ Local secrets go in `zsh/ignored/` (auto-sourced, gitignored).
   and keys, so `.gitignore` default-denies `.t3/`. `install.sh` creates
   `~/.t3/userdata` before stowing; without it stow folds `~/.t3` into the repo.
   The app follows symlinks when it saves, so the links survive edits in the UI.
+  A git clean filter (`scripts/t3/clean-settings.sh`) removes per-project
+  commands, MCP server names, microphones and title examples from the two
+  settings files before git stores them, because this repo is public. The live
+  files keep them, so `git diff` shows less than they hold. A checkout that
+  rewrites a file drops them locally too.
   Projects and scheduled tasks live only in T3's database. They move between
   machines as the 1Password documents `T3 projects manifest` and `T3 scheduled
   tasks`, never through git; the `t3-add-project` skill exports and restores both.

@@ -24,6 +24,7 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 bash scripts/skills/validate-skills.sh || exit 1
 bash scripts/skills/check-staged-skills.sh || exit 1
 bash scripts/check-script-refs.sh || exit 1
+bash scripts/t3/clean-settings.sh check || exit 1
 
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks git --staged --redact --no-banner --exit-code 1 || {
