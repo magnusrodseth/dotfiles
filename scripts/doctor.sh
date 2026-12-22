@@ -432,6 +432,15 @@ else
   pass "no Raycast extensions dir (skipping)"
 fi
 
+# --- worktree cleanup --------------------------------------------------------
+
+section "Worktree cleanup (launchd job)"
+if launchctl print "gui/$UID/com.magnusrodseth.worktree-cleanup" >/dev/null 2>&1; then
+  pass "com.magnusrodseth.worktree-cleanup loaded"
+else
+  fail "worktree cleanup job not loaded; see Worktree cleanup in CLAUDE.md"
+fi
+
 # --- cache hygiene -----------------------------------------------------------
 
 section "Cache hygiene (unbounded caches)"
