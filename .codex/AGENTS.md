@@ -273,11 +273,21 @@ repeating failed work without new information. When safe in-scope approaches
 are exhausted, or the next step needs user input or new authority, report the
 blocker and the smallest change that would unblock it.
 
-**Completion means:**
-- Build/type-check commands exit 0
-- Tests pass (if applicable)
-- All todo items marked complete
-- The original request is fully satisfied, not partially
+**Define done first.** Before non-trivial work, settle what observable result
+proves the request is met, and which check shows it.
+- Look in the request, the code and the docs before asking.
+- If the check is unclear but a sensible one exists, state it in one line and
+  continue.
+- Ask before starting only when different readings lead to materially different
+  work, or a wrong guess is costly or hard to undo. Ask once, with a
+  recommended answer.
+- The check must be able to fail for the reason that matters. A load test from
+  one machine does not prove real traffic.
+
+**Completion means** the original request is fully satisfied and that check
+passed. For code, build, type-check and relevant tests also pass. Report what
+you ran and what it showed, and name anything you could not verify. Do not
+repeat a passing check unless something changed.
 <!-- /rules:task-completion -->
 
 ## Refactoring
