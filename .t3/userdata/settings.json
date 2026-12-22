@@ -97,7 +97,9 @@
     }
   },
   "storageCleanup": {
-    "worktreeAfterDays": 7
+    "worktreeAfterDays": 7,
+    "worktreeSettledAfterDays": 1,
+    "worktreeOnMerge": true
   },
   "defaultModelSelection": {
     "instanceId": "claudeAgent",

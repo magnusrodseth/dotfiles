@@ -92,6 +92,10 @@ bash scripts/agents/sync-rules.sh check            # drift check, exit 1 if behi
 bash scripts/security-watch/run.sh            # add --weekly, --no-news, --dry-run
 python3 scripts/security-watch/test_security_watch.py
 
+# Finished git worktrees next to repos in ~/dev (launchd runs it with --apply at 07:00)
+python3 scripts/worktrees/cleanup_worktrees.py          # dry run
+python3 scripts/worktrees/test_cleanup_worktrees.py
+
 # Export current packages to lists
 bash scripts/cargo/packages.sh export
 bash scripts/pnpm/packages.sh export
@@ -448,6 +452,28 @@ access token that was once committed to this public repo.
   derived output. `.codex` allowlists the instructions, hooks, stable settings,
   and 1Password reference template. The live config, auth, sessions, and plugin
   caches remain ignored.
+
+### Worktree cleanup
+
+Two cleaners, one per location, because worktrees filled the disk to 97% on
+22.12.2026:
+
+- **`~/.t3/worktrees`**: T3 Code itself, through `storageCleanup` in its
+  `settings.json` (settled for 1 day, PR merged, or inactive for 7 days). It
+  never touches worktrees outside its own folder.
+- **`~/dev/*/<repo>.worktrees`**: `scripts/worktrees/cleanup_worktrees.py`,
+  run by `Library/LaunchAgents/com.magnusrodseth.worktree-cleanup.plist` daily
+  at 07:00, or at wake. The checks are in the script's docstring; one that
+  cannot run keeps the worktree. It reads T3's private SQLite schema for open
+  threads, so a T3 update can make every removal fail closed: look for
+  `FAILED` in `~/Library/Logs/worktree-cleanup.log`. It also sends a
+  notification below 80 GiB free.
+
+`du` overstates what a worktree frees, because APFS clones share blocks.
+Measure with `df`.
+
+On a new machine the agent loads at the next login after `stow`. To load it now:
+`launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.magnusrodseth.worktree-cleanup.plist`
 
 ### Security watch
 
