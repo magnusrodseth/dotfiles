@@ -55,8 +55,7 @@ Steps, in order:
 17. tmux plugin manager (tpm) setup
 18. macOS system defaults
 19. Default apps for developer file types (`scripts/macos/file-associations.sh`)
-20. Wallpaper rotation (`scripts/macos/wallpaper-rotate.sh`)
-21. bat cache build
+20. bat cache build
 
 install.sh must never source `~/.zshenv`. It did until 28.07.2026, and since
 that file is zsh (`typeset -U path`, `path=( ... )`), bash 3.2 died on it under
@@ -426,22 +425,6 @@ idempotent, so re-running is the fix.
 
 `.html`/`.htm` are excluded by preference, not collision, so double-clicking
 still previews in the browser.
-
-### Wallpaper rotation
-
-`scripts/macos/wallpaper-rotate.sh install` rotates `~/Pictures/Film Wallpapers`
-on every desktop at 08:00, 11:00 and 14:00, Monday to Friday. `status` reports
-drift and `doctor.sh` runs it. For a new picture now, run `rotate-wallpaper`.
-
-- **The images are not in git.** They are film stills and this repo is public.
-  The backup is the iCloud Drive folder `Film Wallpapers`, and `install` restores
-  the album from it. The backup is a manual `rsync`; repeat it after a change.
-- **The script writes macOS's own wallpaper store** (`Index.plist`), because
-  AppleScript only changes the visible desktop. The store is undocumented, so
-  check it first if rotation stops after a macOS update. The log is
-  `~/Library/Logs/wallpaper-rotate.log`.
-- **launchd runs a missed job once after wake**, not once per missed time.
-- The plist needs absolute paths, so the script generates it and git ignores it.
 
 ### Raycast
 
