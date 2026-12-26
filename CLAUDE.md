@@ -177,7 +177,7 @@ Settings in `.claude/settings.json`:
 - `permissions` is `{"defaultMode": "bypassPermissions"}`. There has never been
   an allow-list here. Note the `.zshrc` comment: this mode is ignored when read
   as project settings, which is why the shell aliases pass the CLI flag instead.
-- Hooks: `Notification` and `Stop` play sounds. The `PreToolUse` hook,
+- Hooks: the `PreToolUse` hook,
   `.config/agent-hooks/block-agent-attribution.sh`, blocks `git commit` and
   `gh pr`/`issue`/`api` calls that carry an agent `Co-Authored-By` trailer or
   "Generated with" footer. `.codex/hooks.json` runs the same script.
