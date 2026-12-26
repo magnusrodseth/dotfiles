@@ -1539,6 +1539,16 @@
       "skillFolderHash": "4a642f66005345f4ebb0c00e2e2010de8412c7ed",
       "installedAt": "2026-12-15T10:06:42.179Z",
       "updatedAt": "2026-12-15T10:06:42.179Z"
+    },
+    "deslop-ui": {
+      "source": "gwevans/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/gwevans/skills.git",
+      "commit": "bccaa78faec6bbc4ea8eb2b726323bed6b570739",
+      "skillPath": "skills/deslop-ui/SKILL.md",
+      "skillFolderHash": "f0e53b05975e51ff805f35807ba0ef47fc7992c4",
+      "installedAt": "2026-12-26T11:06:14.184Z",
+      "updatedAt": "2026-12-26T11:06:14.184Z"
     }
   },
   "lastSelectedAgents": [
