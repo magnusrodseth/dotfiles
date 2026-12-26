@@ -44,6 +44,12 @@ the base SHA and the spec is the scratch file from step 2. Its brief follows the
 same isolation as `adversarial-review` step 2: leave out your explanation of the
 change, your test results, and which parts you consider risky.
 
+When the diff changes user-facing UI (components, pages, styles, UI copy), add
+`~/.agents/skills/deslop-ui/SKILL.md` to the Standards brief as a standards
+source. The reviewer cites the rule it breaks, reports only what the diff
+introduced, and skips the skill's Process section. The project's design system
+and `DESIGN.md` override it. This adds no reviewer.
+
 ## 4. Spawn every reviewer in one message
 
 Pick the first row that matches. A risky diff always gets four reviewers,
