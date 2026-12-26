@@ -339,6 +339,7 @@ scripts/agents/rules/          .claude/  .codex/  opencode/
   context7.md                     x         x         x
   t3-browser.md                   x         x
   code-repo-workflow.md           x         x
+  frontend-ui.md                  x         x
   git-authorship.md               x         x         x
   durable-agents.md               x         x
   outbound-messages.md            x         x
