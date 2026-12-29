@@ -20,6 +20,17 @@ It does this, in order:
 
 It prints `repo`, `path`, `cloned`, `registered` (`yes` or `already`) and `branch`.
 
+## Set the project icon
+
+Do this for every newly registered project. For `already`, change the icon only when the user asks. Get the `projectId` from `t3_project_list`, then check `faviconPath` and `projectIcon` with `t3_project_read`. Take the first option that works:
+
+1. **The project's own logo.** Keep a `faviconPath` T3 already found if it shows the project's logo. Otherwise search the clone for `logo`, `icon` and `favicon` files (svg, png, ico), and skip framework defaults such as the Vite or Next.js logo. Open the file to check it, then set `faviconPath`.
+2. **The logo from the web.** When the project belongs to a known product or company, search for its official logo on its own site or GitHub organization. Never put a private repo's name or contents in the search. Save the file as `~/.t3/project-logos/<repo>.<ext>`, never in the clone, look at it, and set `faviconPath` to the absolute path. Skip this step for a personal project with no public presence.
+3. **A Lucide icon.** Set `projectIcon` to `{"kind": "lucide", "name": "<kebab-case name>", "color": "<color>"}`. Pick a name that describes what the project does, such as `chef-hat` for a recipe app. T3 may accept a name that does not exist, so confirm it on lucide.dev when unsure.
+4. **An emoji**, only when no Lucide icon fits: `{"kind": "emoji", "emoji": "<emoji>"}`.
+
+With a logo, leave `projectIcon` unset. If the T3 tools are unavailable, tell the user the icon is not set.
+
 ## When it stops
 
 - **Path holds another repo or non-git files**: ask the user where it goes, then rerun with `--dest`.
@@ -28,7 +39,7 @@ It prints `repo`, `path`, `cloned`, `registered` (`yes` or `already`) and `branc
 
 ## Done when
 
-The script exits 0 and the user gets the path, whether it was cloned, and whether the project is new. Do not pull or switch branches in an existing clone. Mention a dirty tree or a non-default branch so the user knows what T3 will open.
+The script exits 0 and the user gets the path, whether it was cloned, whether the project is new, and which icon it has. A new project has a logo or an icon set. Do not pull or switch branches in an existing clone. Mention a dirty tree or a non-default branch so the user knows what T3 will open.
 
 ## Back up or move projects between machines
 
