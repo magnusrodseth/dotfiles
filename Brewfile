@@ -200,7 +200,6 @@ cask "anydesk"
 cask "azure-cli" # moved from formula to cask in Homebrew
 cask "brave-browser"
 cask "chatgpt"
-cask "claude"
 cask "copilot-cli"
 cask "dotnet-runtime"
 cask "dropbox"

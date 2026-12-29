@@ -11,8 +11,8 @@
 # the older patches. A plain run never updates it: any SDK of the channel
 # counts as ok.
 #
-#   claude        Claude Code CLI, native installer. The Brewfile's
-#                 `cask "claude"` is the desktop app, not this CLI.
+#   claude        Claude Code CLI, native installer. Homebrew's
+#                 `claude` cask is the desktop app, not this CLI.
 #   ntn           Notion CLI (ntn.dev).
 #   basedpyright  Python LSP, as a uv tool.
 #   .NET SDK      Channel 10.0 into ~/.dotnet via dotnet-install.sh. Not from
