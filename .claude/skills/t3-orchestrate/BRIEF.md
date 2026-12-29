@@ -51,8 +51,17 @@ When a sibling messages you, answer it the same way.
 
 ## Slots (optional: only when the swarm shares a scarce resource)
 
-Before you start <resource description, e.g. the Aspire stack, the test
-database, port 5173>:
+For one command that needs <resource description, e.g. the CPU for a full
+test run>, let the script queue, run and release:
+
+    bash ~/.agents/skills/t3-orchestrate/scripts/slots.sh run <resource> <max> <your thread id> -- <command>
+
+It prints a job id. When your tool call times out, the job goes on with its
+place in line: follow it with `slots.sh wait <job>` instead of starting it
+again. Stop it with `slots.sh cancel <job>`.
+
+To hold <resource description, e.g. the Aspire stack, the test database,
+port 5173> across several commands:
 
     bash ~/.agents/skills/t3-orchestrate/scripts/slots.sh acquire <resource> <max> <your thread id> "<short note>"
 

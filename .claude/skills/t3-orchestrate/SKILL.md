@@ -161,7 +161,19 @@ reported to Magnus as blocked or failed with its reason.
    what waits on Magnus (reviews, merges, decisions). With groups on, say
    that he can pin, snooze or settle the whole swarm from the group
    header's ⋯ menu.
-4. Settle this orchestrator only when Magnus says the swarm is done.
+4. Clean up the worktrees the swarm made. List them with
+   `git worktree list`. Remove one with `git worktree remove <path>` when all
+   of these hold:
+   - Its thread is settled and no other thread works in it.
+   - `git status --porcelain` is empty there.
+   - Its commits are on `origin/<default>`, or its PR is merged with this
+     exact head.
+
+   Git refuses a dirty worktree. Leave a refused one in place, without
+   `--force`, and list it for Magnus with the reason. Worktrees in
+   `~/.t3/worktrees` belong to T3: leave those to T3's own cleanup and report
+   their size when it is large. Delete the swarm's own scratch folders too.
+5. Settle this orchestrator only when Magnus says the swarm is done.
 
 ## Slots
 
@@ -171,12 +183,24 @@ the brief, not in the script.
 
 ```bash
 S=~/.agents/skills/t3-orchestrate/scripts/slots.sh
+bash $S run <resource> <max> <holder> -- <cmd...>  # queue, run, release
+bash $S wait <job>                                 # follow it again, same exit code
+bash $S cancel <job>                               # stop it, free the slot
 bash $S acquire <resource> <max> <holder> [note]   # 0 = held, 75 = queued
 bash $S release <resource> <holder>                # prints "next: <holder>"
 bash $S status [resource]
 ```
 
+Use `run` for anything that is one command: a build, a test suite, a render.
+The job is detached, so a tool timeout stops only the caller. The job keeps
+its place and its output, and `run` prints the job id for `wait`. When the job
+dies, its slot frees itself. Use `acquire` for a slot held across commands,
+such as a dev stack or a reserved playtest.
+
 The holder is the child's thread id. Queued holders keep their place in line.
 State lives in `~/.local/state/t3-orchestrate/slots/`, so it survives
-restarts. A holder whose thread is gone can be released by the orchestrator
-with that thread's id.
+restarts. An `acquire` entry has no process to watch. The orchestrator
+releases it with the thread's id when that thread is gone.
+
+`scripts/ps-slot` is a front for the same queue with fixed pools (`stack`,
+`heavy`). Test both with `python3 scripts/test_slots.py`.

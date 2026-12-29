@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Machine-wide queues for heavy work, shared by all threads. A thin front for
+# slots.sh in the t3-orchestrate skill, which owns the queue.
+#   ps-slot run <pool> <ID> -- <cmd>   wait for a place, run, always release
+#   ps-slot wait|cancel <job>          follow or stop a job from `run`
+#   ps-slot acquire <pool> <ID>        wait for a place and keep it
+#   ps-slot heartbeat <pool> <ID>      renew a kept place
+#   ps-slot release <pool> <ID>
+#   ps-slot status
+# Pools: stack (2 places), heavy (2 places). A place kept with `acquire` lapses
+# after 90 (stack) or 45 (heavy) minutes without a heartbeat. A `run` never does.
+set -euo pipefail
+slots="${PS_SLOT_SCRIPT:-$HOME/.agents/skills/t3-orchestrate/scripts/slots.sh}"
+usage() { echo "usage: ps-slot run <stack|heavy> <ID> -- <cmd> | acquire|release|heartbeat <pool> <ID> | wait|cancel <job> | status" >&2; exit 2; }
+pool() {
+  case "$1" in
+    stack) max="${PS_SLOT_MAX_STACK:-2}"; export T3_SLOTS_STALE_MIN=90 ;;
+    heavy) max="${PS_SLOT_MAX_HEAVY:-2}"; export T3_SLOTS_STALE_MIN=45 ;;
+    *) echo "unknown pool: $1" >&2; exit 2 ;;
+  esac
+  res="ps-$1"
+}
+cmd="${1:-}"
+case "$cmd" in
+  run | acquire | release | heartbeat)
+    [ $# -ge 3 ] || usage
+    pool "$2"; id=$(printf '%s' "$3" | tr -c 'A-Za-z0-9._:-' '-'); shift 3
+    ;;
+  wait | cancel) exec bash "$slots" "$@" ;;
+  status) for p in stack heavy; do pool "$p"; mkdir -p "${T3_SLOTS_DIR:-$HOME/.local/state/t3-orchestrate/slots}/$res"; bash "$slots" status "$res"; done; exit 0 ;;
+  *) usage ;;
+esac
+case "$cmd" in
+  run) [ "${1:-}" != -- ] || shift; exec bash "$slots" run "$res" "$max" "$id" -- "$@" ;;
+  acquire)
+    said=""
+    until line=$(bash "$slots" acquire --queue-pid $$ "$res" "$max" "$id"); do
+      [ -n "$line" ] || exit 2
+      [ "$line" = "$said" ] || { echo "$line" >&2; said="$line"; }
+      sleep 5
+    done
+    echo "$line"
+    ;;
+  *) exec bash "$slots" "$cmd" "$res" "$id" ;;
+esac
