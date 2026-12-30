@@ -185,6 +185,16 @@ Preserve evidence and genuine objections; reordering or substantial cuts can aff
 Tie-backs, repeated conclusions and section recaps can restate the delivered answer.
 Remove duplication within authorized scope. A useful summary in a long document may stay.
 
+### Questions without a purpose
+
+A message lists questions whose answers the sender has no visible use for, or closes on
+an offer nobody needs: "What are your biggest challenges?", "How do you see this evolving?",
+"Happy to jump on a call!". Each one costs the recipient work the sender did not do.
+
+Flag these outside the text and ask which answers the author needs. Do not delete them on
+your own judgment, because only the author knows what they want to find out. Several
+questions that each settle a stated decision are legitimate and stay.
+
 ## Voice and narrative
 
 Canned good faith, performed vulnerability, unsolicited enthusiasm and a switch to

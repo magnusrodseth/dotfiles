@@ -21,7 +21,7 @@ Teams does **not** parse Markdown on paste. Pasting plain Markdown leaves the ra
 
 Teams messages are outward-facing first-person text, so they go through `write-in-my-voice` (Norwegian or English, register auto-selected). On top of that skill's rules, lean into these for Teams specifically:
 
-- **Smooth, connected sentences.** Favour flowing prose over choppy fragments. Let clauses join with commas, colons, and semicolons (never em dashes) so the message reads naturally start to finish.
+- **Smooth, connected sentences.** Favour flowing prose over choppy fragments. Join related clauses with commas and conjunctions so the message reads naturally start to finish.
 - **English for technical jargon.** Keep technical and product terms in English even inside Norwegian prose: say "deployment", "pull request", "merge", "build", "endpoint", "rollback", "feature flag", "background job" rather than forcing a Norwegian equivalent. Magnus code-switches this way naturally; over-translated technical Norwegian reads stiff and wrong.
 - **Plain Norwegian for everything else.** Only the technical nouns/verbs switch to English. The connective tissue, framing, and tone stay in natural Norwegian with correct æ/ø/å.
 - **Sparse formatting.** Follow the rich-text formatting rule in `write-in-my-voice`. The render table below lists what Teams supports, not what a message should use.
@@ -76,13 +76,13 @@ After running, confirm with one line: "Kopiert til Teams-clipboard. Lim inn med 
   ```
 - **Images** via Markdown (`![](url)`) do not render. Provide a plain link instead.
 - **Horizontal rules** (`---`) become `<hr>` and render as a thin line in Teams (usable).
-- **Em dashes** (—) are fine in HTML but the user's house style forbids them. Use commas, parens, colons, semicolons, or separate sentences.
+- **Em dashes** (—) are fine in HTML but the user's house style forbids them. Use commas, parentheses or separate sentences.
 
 ## Pairing With Other Skills
 
 - **`write-in-my-voice`** drafts the message body before formatting (workflow step 1). This skill always pairs with it unless the user supplied verbatim text.
 - For pure plain-text drafting (no Teams formatting), use `copy-to-clipboard` instead.
-- This skill is the right choice **only** when the destination is Microsoft Teams. For Slack, iMessage, or email, use `copy-to-clipboard`.
+- This skill is the right choice **only** when the destination is Microsoft Teams. For Slack, use `format-slack-message`. For iMessage or email, use `copy-to-clipboard`.
 
 ## Failure Modes
 

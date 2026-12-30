@@ -130,11 +130,15 @@ These hold regardless of language:
   it shrinks to the name or goes.
 - **Honesty framing.** Recurring tells: "Jeg skal være ærlig på at...", "med
   åpne kort", "my honest view is this", "to be clear".
-- **Hand the next move to the recipient.** Almost every message closes with an
-  action handoff: "Si gjerne fra hvis...", "Let me know if...", "Don't hesitate
-  to reach out". A proposed concrete time/place counts.
-- **Low-pressure signals** when appropriate: "Ingen hast", "No rush", "Det
-  haster ikke fra min side".
+- **Ask only what Magnus needs answered.** Keep a question when he asked for it,
+  or when you can name what he will do differently depending on the answer. Look
+  up what the thread, vault or web already answers. Default to one question. With
+  more than one, tell him in chat, outside the draft, what each answer decides.
+- **Close on the next step only when there is one.** If the message already
+  answers or asks what it needs to, stop there. Add an offer to call, a "no
+  rush" ("Ingen hast", "Det haster ikke fra min side") or a "let me know" ("Si
+  gjerne fra hvis...") only when Magnus asked for it or it changes what the
+  recipient does. A proposed concrete time or place is a next step.
 - **Never em dashes.** For asides use a spaced hyphen " - " or restructure. Do
   not promote a colon into the em dash's old job; prefer the full sentence.
 - **Space before every emoji.** Always separate the emoji from the text with a
@@ -165,7 +169,8 @@ These hold regardless of language:
 - [ ] Greeting/sign-off matches the register and the thread position (running thread: open on the substance; long-form: none - open on the hook, close on a resource list + bio line)
 - [ ] Emoji density fits register (heavy in NO casual, near-zero in EN professional, **none in blog prose**), every emoji has a space before it ("for tiden 😊", never "for tiden😊"); **never the pray emoji 🙏 / 🙏🏽**
 - [ ] No em dashes, and no colons doing em-dash work (genuine lists and quotations only, density low); æ/ø/å intact; any triad is three real points, not filler
-- [ ] Messages end by handing the next step to the recipient
+- [ ] Every question is one Magnus asked for, or one whose answer changes what he does
+- [ ] The message stops when it is done: no closing offer, "no rush" or "let me know" that changes nothing for the recipient
 - [ ] No echo padding: the reply doesn't restate the other person's logistics or pleasantries back to them
 - [ ] Reads like the samples, not like generic AI politeness (no "I hope this email finds you well", no "delve")
 - [ ] **Long-form only: no voice drift.** In a long piece the draft slides back toward generic prose as it goes, so the tail reads blander than the opening. Sentences lengthen, edges round off, the teacherly stance flattens into summary. Re-read the last third against the samples specifically, not just the first paragraphs. The voice has to hold as strongly at the closing resource list as at the hook.

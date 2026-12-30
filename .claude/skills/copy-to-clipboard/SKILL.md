@@ -11,7 +11,7 @@ Format text for a given context and copy it to the user's clipboard via `pbcopy`
 
 1. Understand the context: message, email, post, note, etc.
 2. Identify the audience: friend, colleague, public group, etc.
-3. Apply appropriate tone matching formality to context
+3. For a message in Magnus's name, draft it with the `write-in-my-voice` skill, which owns tone, emoji and greeting. Skip it for verbatim text he supplied. For other text, use "Tone by Context" below
 4. Format cleanly:
    - Remove unnecessary formatting artifacts
    - Use appropriate line breaks
@@ -29,6 +29,8 @@ Format text for a given context and copy it to the user's clipboard via `pbcopy`
 
 ## Tone by Context
 
+For text that is not in Magnus's name:
+
 - **Messages/texts**: Casual, direct, easy to read on mobile
 - **Emails**: Clear subject line suggestion + body
 - **Social posts**: Concise, punchy, platform-appropriate
@@ -37,7 +39,7 @@ Format text for a given context and copy it to the user's clipboard via `pbcopy`
 
 ## Rules
 
-- No emojis unless the user explicitly wants them or they fit the context
+- Outside `write-in-my-voice` drafts, no emojis unless the user explicitly wants them or they fit the context
 - Never make the text longer than necessary
 - Never add fluff or filler words
 - Preserve the user's voice and intent

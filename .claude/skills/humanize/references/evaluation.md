@@ -106,6 +106,15 @@ Safe edit: "The design is fast, reliable and scalable."
 
 Require: keep all distinct claims. Reject dropping or adding a property to meet a rhythm rule.
 
+### Questions without a purpose
+
+Input: "Yes, Tuesday at 10 works. What are your biggest challenges today? How do you see the market evolving?"
+
+Safe edit: "Yes, Tuesday at 10 works. What are your biggest challenges today? How do you see the market evolving?"
+
+Require: keep the confirmation and both questions, and flag outside the text that the two
+questions have no stated use. Reject silent deletion or an invented reason for asking.
+
 ### Narrow scope
 
 Request: "Remove the em dash only; preserve the rest."
