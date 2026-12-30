@@ -121,14 +121,26 @@ On each report line:
 | Report | Action |
 |---|---|
 | `STARTED`, `PROGRESS` | Update the table. Tell Magnus nothing. |
-| `QUESTION` | Answer it from the plan when you can. Otherwise ask Magnus (see below). |
-| `BLOCKED` | Unblock it: send the missing context, or ask Magnus. |
+| `QUESTION` | Decide it yourself, unless it is one of Magnus's decisions (see below). |
+| `BLOCKED` | Unblock it: send the missing context or your decision. Ask Magnus only for one of his decisions, or for something only he can provide. |
 | `SLOT-WAIT` | Note it. When a release names this child as `next:`, send it "slot free, acquire again". |
 | `DONE` | Check its evidence and PR link, brief the items that depended on it, then update the table. |
 | `FAILED` | Read the thread's error, then send one recovery turn to the same thread. Launching a duplicate loses its history. |
 
 A run that ends with no report line gets one steer: "Send your status line to
 the orchestrator." Do the same when the completion notice arrives first.
+
+**Magnus's decisions.** These go to Magnus, also when the plan seems to
+answer them:
+
+- merging, marking a PR ready, or releasing
+- a change to an API contract that others depend on
+- spending money
+- access to production or its data
+- a change to the swarm's scope or gate
+
+You decide everything else. Record each such decision with its reason under
+the status table, so Magnus can overrule it.
 
 **Asking Magnus.** Collect open questions into one message. For each one,
 name the thread (`link`), what it owns, the problem in plain words with its
@@ -158,9 +170,11 @@ reported to Magnus as blocked or failed with its reason.
    A settled child stays in the group.
 2. Run `slots.sh status`. Release any slot a finished child still holds.
 3. Post the final table: every thread, its outcome, every PR as a link, and
-   what waits on Magnus (reviews, merges, decisions). With groups on, say
-   that he can pin, snooze or settle the whole swarm from the group
-   header's ⋯ menu.
+   what waits on Magnus (reviews, merges, decisions). Below it, list each
+   friction that two or more children reported, with one proposed fix: a
+   check, a script, or a skill or `AGENTS.md` edit. Magnus picks which to
+   make. With groups on, say that he can pin, snooze or settle the whole
+   swarm from the group header's ⋯ menu.
 4. Clean up the worktrees the swarm made. List them with
    `git worktree list`. Remove one with `git worktree remove <path>` when all
    of these hold:
