@@ -110,6 +110,13 @@ writing code.
 - Resolve lockfile conflicts by regenerating the lockfile, never by hand-merging.
 - Before trusting a dev server, confirm the port answers your process
   (`lsof -i :<port>`).
+- Remove a worktree you made yourself as soon as its PR merges or closes, or its
+  measurement or spike is finished: check that it is clean and pushed, then run
+  `git worktree remove <path>` without `--force`. Keep unpushed work on a branch
+  first. Leave `~/.t3/worktrees` to T3's own cleanup, and never remove a worktree
+  that another agent uses or that is locked.
+- While a worktree waits for review, delete its ignored `bin`, `obj` and
+  `node_modules` when you stop working in it. They are most of its size.
 
 **Review.** Before opening or updating a PR with a code change, run
 `pre-pr-review`. It runs `adversarial-review` (bugs and security holes) and

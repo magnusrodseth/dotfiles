@@ -465,7 +465,8 @@ Two cleaners, one per location, because worktrees filled the disk to 97% on
 - **`~/dev/*/<repo>.worktrees`**: `scripts/worktrees/cleanup_worktrees.py`,
   run by `Library/LaunchAgents/com.magnusrodseth.worktree-cleanup.plist` daily
   at 07:00, or at wake. The checks are in the script's docstring; one that
-  cannot run keeps the worktree. It reads T3's private SQLite schema for open
+  cannot run keeps the worktree. It also clears idle `bin`, `obj` and
+  `node_modules` in the worktrees it keeps. It reads T3's private SQLite schema for open
   threads, so a T3 update can make every removal fail closed: look for
   `FAILED` in `~/Library/Logs/worktree-cleanup.log`. It also sends a
   notification below 80 GiB free.
