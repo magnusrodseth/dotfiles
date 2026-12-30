@@ -81,9 +81,9 @@ Choose the workspace deliberately:
 
 Inherit runtime and interaction modes. T3 tools inherit them when omitted and
 cannot exceed the caller's. Do not force full access. Use Anthropic Claude Opus
-5.5 with medium reasoning effort for every T3 task, unless the user explicitly
+5.6 with medium reasoning effort for every T3 task, unless the user explicitly
 overrides this preference for that task. Never use Codex for a T3 task when Opus
-5.5 is available. Do not silently substitute a different provider, model, or
+5.6 is available. Do not silently substitute a different provider, model, or
 effort if the requested combination is unavailable. Report the limitation and
 ask how to proceed. Leave project/global defaults unchanged.
 
@@ -91,7 +91,7 @@ Display labels are not identifiers. Resolve the real provider instance and model
 
 - T3 tools: `providerInstanceId`, model `id` and option ids from
   `orchestrator_capabilities`; pass them in `modelSelection`.
-- CLI: identify the provider and model IDs for Anthropic Claude Opus 5.5 from
+- CLI: identify the provider and model IDs for Anthropic Claude Opus 5.6 from
 the app or existing thread metadata. Pass `--provider` and `--model` together.
 
 Treat reasoning effort as per-thread model configuration; prompt text and

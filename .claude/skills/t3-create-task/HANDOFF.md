@@ -9,8 +9,8 @@ Write a compact brief containing:
 - The user's current objective and the exact next action. If work is complete,
   ask T3 to acknowledge the context and wait for the user's next instruction.
 - Settled decisions and constraints, including actions that remain unauthorized.
-- The provider preference: Anthropic Claude Opus 5.5 (`claude-opus-5-5`) at
-  medium reasoning effort for every T3 task. Never Codex when Opus 5.5 is
+- The provider preference: Anthropic Claude Opus 5.6 (`claude-opus-5-6`) at
+  medium reasoning effort for every T3 task. Never Codex when Opus 5.6 is
   available, and no silent substitution of provider, model or effort. Carry any
   explicit task-specific override instead.
 - Completed work, verification results and any qualifications or remaining gates.
