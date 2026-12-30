@@ -51,7 +51,7 @@ his phrasings and order; clean up only what the medium requires.
 
 ## Hard bans - apply to EVERY register
 
-These override the verbatim samples. The samples are real and some of them break
+These override the samples. The samples are real and some of them break
 these rules (older writing); the rules win. Going forward, never:
 
 - **"It's not X, it's Y" reframes.** Banned in all communication, personal and
@@ -93,11 +93,16 @@ Conditional (not banned, but use with judgement):
 | **Professional** | New contacts, cold outreach, formal email, editors/publications | Crisp, structured, light-to-no emoji, fixed identity line in EN |
 | **Long-form / blog** | Blog posts, articles, leserinnlegg, technical write-ups | Teacherly, opinionated, no flattery, **no greeting/sign-off, emoji-free prose**. See profile |
 
-Then open the matching profile and **mirror the verbatim samples** (subject to the
+Then open the matching profile and **mirror the samples** (subject to the
 Hard bans above):
 - Norwegian → [references/voice-norwegian.md](references/voice-norwegian.md)
 - English → [references/voice-english.md](references/voice-english.md)
 - Blog / long-form (NO) → [references/voice-blog.md](references/voice-blog.md)
+
+The Norwegian and English samples are anonymised, because this skill is public.
+When `~/.local/share/write-in-my-voice/originals/` exists, read the file with the
+same name there for the exact wording of the samples only; the rules here win.
+Never copy text from it into a repository.
 
 ## Step 2 - apply the shared rules (both languages)
 
@@ -121,7 +126,7 @@ These hold regardless of language:
   earns its place only when it engages with a specific idea that genuinely
   resonated (the meaty content), never the logistics or pleasantries. Test each
   clause: if it only tells the recipient something they already know, delete it.
-- **Greet only when you open contact.** A greeting ("Hei Kasper,", "Hi Sara!")
+- **Greet only when you open contact.** A greeting ("Hei [Navn],", "Hi [Name]!")
   belongs on the first message in a thread, on your first reply to it, on a
   reply after a pause of several days, and when someone new joins. In a
   running thread, open on the substance: "Ja, det passer fint.", "Takk!
@@ -143,7 +148,7 @@ These hold regardless of language:
   not promote a colon into the em dash's old job; prefer the full sentence.
 - **Space before every emoji.** Always separate the emoji from the text with a
   space: "uklart 😊", never "uklart😊". Applies to any emoji in any register.
-  Older verbatim samples jam the emoji onto the last word; this rule wins.
+  Older samples jam the emoji onto the last word; this rule wins.
 - **Code-switch naturally.** Keep English tech/product terms in English inside
   Norwegian prose ("shippe en fix", "background jobs", "agentisk handel").
 - **Correct æ/ø/å, always.** Never ASCII-degrade to ae/o/a.
@@ -169,6 +174,7 @@ These hold regardless of language:
 - [ ] Greeting/sign-off matches the register and the thread position (running thread: open on the substance; long-form: none - open on the hook, close on a resource list + bio line)
 - [ ] Emoji density fits register (heavy in NO casual, near-zero in EN professional, **none in blog prose**), every emoji has a space before it ("for tiden 😊", never "for tiden😊"); **never the pray emoji 🙏 / 🙏🏽**
 - [ ] No em dashes, and no colons doing em-dash work (genuine lists and quotations only, density low); æ/ø/å intact; any triad is three real points, not filler
+- [ ] No bracketed placeholder from the samples is left in the draft
 - [ ] Every question is one Magnus asked for, or one whose answer changes what he does
 - [ ] The message stops when it is done: no closing offer, "no rush" or "let me know" that changes nothing for the recipient
 - [ ] No echo padding: the reply doesn't restate the other person's logistics or pleasantries back to them
@@ -176,7 +182,7 @@ These hold regardless of language:
 - [ ] **Long-form only: no voice drift.** In a long piece the draft slides back toward generic prose as it goes, so the tail reads blander than the opening. Sentences lengthen, edges round off, the teacherly stance flattens into summary. Re-read the last third against the samples specifically, not just the first paragraphs. The voice has to hold as strongly at the closing resource list as at the hook.
 
 When unsure between two phrasings, prefer the plainer one, then the one closer to
-a verbatim sample. Don't invent catchphrases.
+a sample. Don't invent catchphrases.
 
 ## Step 4 - log the pair
 
