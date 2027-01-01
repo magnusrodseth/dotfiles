@@ -12,6 +12,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
    For a retro over a period, read every session in it. Rank a friction that repeats across sessions above a one-off slip.
+   Logs store machine text as `user` messages. Count a message as the user's own only after you drop harness text (starts with `<`, `Base directory for this skill`, `[Request interrupted`), T3 updates (`[T3 Code:`, `Update on pull request`, `Note: T3 Code`), and entries with `isMeta`, `isSidechain` or `isCompactSummary`.
 
 3. Look for candidates for improvement in these categories.
 

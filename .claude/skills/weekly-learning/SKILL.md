@@ -26,6 +26,8 @@ Cover every source below. Grep first, then read around the hits; never read a wh
 | Codex sessions | `~/.codex/sessions/YYYY/MM/DD/*.jsonl` in the window. |
 | Vault | `git -C ~/dev/personal/vault log --since=<date> --name-only` for meetings and notes. |
 
+Logs store machine text as `user` messages. Before you count one as a correction from Magnus, drop harness text (starts with `<`, `Base directory for this skill`, `[Request interrupted`), T3 updates (`[T3 Code:`, `Update on pull request`, `Note: T3 Code`), and entries with `isMeta`, `isSidechain` or `isCompactSummary`.
+
 Session signals worth grepping: corrections from Magnus ("nei", "feil", "ikke det", "stopp", "hvorfor"), reverts, repeated retries of the same command, a tool the agent routed around, and "it turns out".
 
 ## 3. Pick candidates
